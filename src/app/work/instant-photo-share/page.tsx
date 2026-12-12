@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ips } from "@/content/ips";
 import { built, site } from "@/content/site";
-import { ChalkButton } from "@/components/chalk/Button";
-import { Arrow, Circled, Struck } from "@/components/chalk/marks";
+import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Instant Photo Share case study",
@@ -13,8 +12,8 @@ export const metadata: Metadata = {
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-6 border-t border-dashed border-chalk/25 py-14 md:grid-cols-12 md:gap-6 md:py-20">
-      <h2 className="chalk text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.1] font-semibold md:sticky md:top-28 md:col-span-4 md:self-start">{title}</h2>
+    <section className="grid gap-6 border-t border-line py-12 md:grid-cols-12 md:gap-10 md:py-16">
+      <h2 className="text-[clamp(1.5rem,2.4vw,1.9rem)] leading-tight font-semibold tracking-[-0.02em] md:sticky md:top-24 md:col-span-4 md:self-start">{title}</h2>
       <div className="min-w-0 md:col-span-8">{children}</div>
     </section>
   );
@@ -22,55 +21,61 @@ function Part({ title, children }: { title: string; children: React.ReactNode })
 
 export default function IpsCaseStudy() {
   return (
-    <article className="pt-12 pb-10 md:pt-20">
-      <div className="board">
-        <Link href="/#built" className="font-hand text-lg text-chalk-dim underline hover:text-answer">
-          Back to things I&rsquo;ve built
+    <article className="pt-12 pb-16 md:pt-16">
+      <div className="wrap">
+        <Link href="/#built" className="text-[0.95rem] text-muted hover:text-ink">
+          <span aria-hidden>&larr;</span> Back to things I&rsquo;ve built
         </Link>
-        <h1 className="chalk mt-8 text-[clamp(3rem,9vw,6rem)] leading-[1] font-semibold">{ips.title}</h1>
-        <p className="chalk mt-4 text-[clamp(1.5rem,3vw,2.25rem)] leading-snug font-medium text-answer">{ips.subtitle}</p>
+        <h1 className="mt-10 text-[clamp(2.75rem,7vw,5rem)] leading-[1.02] font-semibold tracking-[-0.035em]">{ips.title}</h1>
+        <p className="measure mt-5 text-[clamp(1.2rem,2vw,1.5rem)] leading-snug text-muted">{ips.subtitle}</p>
 
-        {/* projector screen for the demo */}
-        <div className="relative mt-14">
-          <div aria-hidden className="relative z-10 mx-[-12px] h-5 rounded-full bg-gradient-to-b from-[#c9c8c2] via-[#8e8d87] to-[#5b5a55]" />
-          <div className="bg-screen px-3 pt-3 pb-8 shadow-[0_24px_40px_-18px_rgb(0_0_0/0.75)] md:px-5 md:pt-5 md:pb-10">
-            {built.ips.demoVideo ? (
-              <video controls preload="metadata" className="aspect-video w-full bg-black">
-                <source src={built.ips.demoVideo} />
-              </video>
-            ) : (
-              <div className="grid aspect-video w-full place-items-center bg-[#e7e4da] text-screen-ink">
-                <p className="px-6 text-center text-lg">60-second demo coming soon</p>
+        <dl className="mt-10 grid gap-6 border-y border-line py-6 sm:grid-cols-2 lg:grid-cols-4">
+          {ips.glance.filter((g) => g.k !== "What it is" && g.k !== "Size").concat([{ k: "Status", v: "In production at live events since October 2026" }]).map((g) => (
+            <div key={g.k}>
+              <dt className="meta">{g.k}</dt>
+              <dd className="mt-1.5 text-[0.95rem] text-ink-2">{g.v}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-10">
+          {built.ips.demoVideo ? (
+            <video controls preload="metadata" className="aspect-video w-full rounded-2xl bg-black">
+              <source src={built.ips.demoVideo} />
+            </video>
+          ) : (
+            <div className="grid aspect-video w-full place-items-center rounded-2xl border border-line bg-band">
+              <div className="px-6 text-center">
+                <span aria-hidden className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-ink text-white">
+                  <svg viewBox="0 0 24 24" className="ml-0.5 h-5 w-5" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </span>
+                <p className="mt-4 text-muted">60-second demo coming soon</p>
               </div>
-            )}
+            </div>
+          )}
+        </div>
+
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="rounded-xl border border-line p-6">
+            <p className="meta">Reliability</p>
+            <p className="mt-2 text-lg text-ink"><span className="font-semibold text-accent">358 of 358</span> prints confirmed at the three events reviewed in full, with zero failures.</p>
+          </div>
+          <div className="rounded-xl border border-line p-6">
+            <p className="meta">Speed</p>
+            <p className="mt-2 text-lg text-ink">Median order to print cut from <span className="font-semibold text-accent">31 to 9 seconds</span>.</p>
           </div>
         </div>
-
-        <div className="mt-16">
-          <dl className="grid gap-10 sm:grid-cols-2 md:max-w-3xl">
-            <div>
-              <dt className="text-chalk-dim">Prints confirmed, three fully reviewed events</dt>
-              <dd className="mt-2 font-hand text-5xl font-semibold text-answer">358 of 358</dd>
-            </div>
-            <div>
-              <dt className="text-chalk-dim">Median order to print</dt>
-              <dd className="mt-2 font-hand text-5xl font-semibold whitespace-nowrap">
-                <Struck>31 s</Struck> <Arrow color="answer" /> <Circled>9 s</Circled>
-              </dd>
-            </div>
-          </dl>
-          <p className="measure mt-8 font-hand text-xl leading-relaxed text-chalk-dim">
-            Camera to uploaded took a median of 13 to 15 seconds, and the server logged zero errors during the reviewed events.
-          </p>
-        </div>
+        <p className="measure mt-5 text-muted">
+          Camera to uploaded took a median of 13 to 15 seconds, and the server logged zero errors during the reviewed events.
+        </p>
 
         <div className="mt-16">
           <Part title="At a glance">
-            <dl className="divide-y divide-dashed divide-chalk/20">
-              {ips.glance.map((g) => (
+            <dl className="divide-y divide-line border-y border-line">
+              {ips.glance.filter((g) => g.k === "What it is" || g.k === "Size").map((g) => (
                 <div key={g.k} className="grid gap-1 py-4 sm:grid-cols-4 sm:gap-6">
-                  <dt className="font-hand text-lg font-semibold">{g.k}</dt>
-                  <dd className="text-chalk-dim sm:col-span-3">{g.v}</dd>
+                  <dt className="font-semibold text-ink">{g.k}</dt>
+                  <dd className="text-ink-2 sm:col-span-3">{g.v}</dd>
                 </div>
               ))}
             </dl>
@@ -82,46 +87,43 @@ export default function IpsCaseStudy() {
                 <p key={i}>{p}</p>
               ))}
             </div>
-            <p className="chalk measure mt-10 text-[1.75rem] leading-snug font-semibold text-answer">
-              <span className="text-chalk">The thesis:</span> {ips.thesis}
+            <p className="measure mt-8 rounded-lg bg-accent-soft px-5 py-4 text-xl leading-snug text-ink">
+              <span className="font-semibold">The thesis:</span> {ips.thesis}
             </p>
           </Part>
 
           <Part title="Who it’s for">
-            <dl className="measure space-y-5">
+            <ul className="grid gap-5 sm:grid-cols-2">
               {ips.users.map((u) => (
-                <div key={u.who}>
-                  <dt className="font-hand text-xl font-semibold">{u.who}</dt>
-                  <dd className="text-chalk-dim">{u.need}</dd>
-                </div>
+                <li key={u.who} className="rounded-xl border border-line p-5">
+                  <p className="font-semibold text-ink">{u.who}</p>
+                  <p className="mt-1 text-muted">{u.need}</p>
+                </li>
               ))}
-            </dl>
+            </ul>
           </Part>
 
           <Part title="How it evolved">
-            <ol className="relative space-y-12 border-l-2 border-chalk/40 pl-8">
+            <ol className="relative space-y-10 border-l border-line-strong pl-7">
               {ips.timeline.map((t) => (
                 <li key={t.title} className="relative">
-                  <span aria-hidden className="absolute top-2 -left-[2.42rem] h-3.5 w-3.5 rounded-full bg-answer" />
-                  <p className="font-hand text-lg text-answer">{t.when} 2026</p>
-                  <h3 className="chalk mt-1 text-2xl font-semibold">{t.title}</h3>
-                  <p className="measure mt-3 text-chalk-dim">{t.body}</p>
-                  {t.when === "October" && (
-                    <p aria-hidden className="erased mt-4 text-2xl">QR card → kiosk → pick → print</p>
-                  )}
+                  <span aria-hidden className="absolute top-2 -left-[2.06rem] h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-white" />
+                  <p className="meta">{t.when} 2026</p>
+                  <h3 className="mt-1 text-xl font-semibold">{t.title}</h3>
+                  <p className="measure mt-2 text-ink-2">{t.body}</p>
                 </li>
               ))}
             </ol>
           </Part>
 
           <Part title="Key decisions and trade-offs">
-            <ol className="space-y-10">
+            <ol className="space-y-8">
               {ips.decisions.map((d, i) => (
-                <li key={d.title} className="grid gap-2 sm:grid-cols-[3rem_1fr]">
-                  <span className="font-hand text-3xl font-semibold text-answer">{i + 1}.</span>
+                <li key={d.title} className="grid gap-2 sm:grid-cols-[2.5rem_1fr]">
+                  <span className="meta pt-1.5">{String(i + 1).padStart(2, "0")}</span>
                   <div>
-                    <h3 className="font-hand text-2xl font-semibold">{d.title}</h3>
-                    <p className="measure mt-2 text-chalk-dim">{d.body}</p>
+                    <h3 className="text-lg font-semibold">{d.title}</h3>
+                    <p className="measure mt-1.5 text-ink-2">{d.body}</p>
                   </div>
                 </li>
               ))}
@@ -129,62 +131,67 @@ export default function IpsCaseStudy() {
           </Part>
 
           <Part title="Results from the field">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[38rem] border-collapse text-left">
-                <thead>
-                  <tr className="border-b-2 border-chalk/50 font-hand text-lg">
+            <div className="overflow-x-auto rounded-xl border border-line">
+              <table className="w-full min-w-[36rem] border-collapse text-left text-[0.96rem]">
+                <thead className="bg-band">
+                  <tr>
                     {["Event", "Guests", "Photos", "Prints confirmed", "Median order to print"].map((h) => (
-                      <th key={h} scope="col" className="py-3 pr-4 font-semibold">{h}</th>
+                      <th key={h} scope="col" className="px-4 py-3 font-semibold text-ink">{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody className="tabular-nums">
                   {ips.events.map((e) => (
-                    <tr key={e.name} className="border-b border-dashed border-chalk/20">
-                      <th scope="row" className="py-3 pr-4 font-normal">{e.name}</th>
-                      <td className="py-3 pr-4 text-chalk-dim">{e.guests}</td>
-                      <td className="py-3 pr-4 text-chalk-dim">{e.photos}</td>
-                      <td className="py-3 pr-4">{e.prints}</td>
-                      <td className={`py-3 pr-4 ${e.median === "9 s" ? "font-semibold text-answer" : "text-chalk-dim"}`}>{e.median}</td>
+                    <tr key={e.name} className="border-t border-line">
+                      <th scope="row" className="px-4 py-3 font-medium text-ink">{e.name}</th>
+                      <td className="px-4 py-3">{e.guests}</td>
+                      <td className="px-4 py-3">{e.photos}</td>
+                      <td className="px-4 py-3">{e.prints}</td>
+                      <td className={`px-4 py-3 ${e.median === "9 s" ? "font-semibold text-accent" : ""}`}>{e.median}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <ul className="measure mt-10 space-y-3 text-chalk-dim">
-              <li><strong className="text-chalk">Camera to uploaded:</strong> median 13 to 15 seconds at every reviewed event, with one missing frame out of more than 1,900.</li>
-              <li><strong className="text-chalk">Zero server errors</strong> during all three reviewed events.</li>
-              <li><strong className="text-chalk">Thumbnails cut from about 1 MB to 75 KB</strong> with image transformations, keeping originals for prints.</li>
-              <li><strong className="text-chalk">Guests chose prints:</strong> at Event D, 61 of 76 guests printed.</li>
+            <ul className="measure mt-8 list-disc space-y-3 pl-5 marker:text-line-strong">
+              <li><strong className="text-ink">Camera to uploaded:</strong> median 13 to 15 seconds at every reviewed event, with one missing frame out of more than 1,900.</li>
+              <li><strong className="text-ink">Zero server errors</strong> during all three reviewed events.</li>
+              <li><strong className="text-ink">Thumbnails cut from about 1 MB to 75 KB</strong> with image transformations, keeping originals for prints.</li>
+              <li><strong className="text-ink">Guests chose prints:</strong> at Event D, 61 of 76 guests printed.</li>
             </ul>
 
-            <h3 className="chalk mt-14 text-2xl font-semibold">What the data changed</h3>
-            <ul className="mt-6 space-y-5">
-              {ips.dataChanged.map((d) => (
-                <li key={d.saw} className="grid gap-2 md:grid-cols-[1fr_auto_1fr] md:items-start md:gap-4">
-                  <p className="text-chalk-dim">{d.saw}</p>
-                  <Arrow className="hidden md:inline-block" />
-                  <p>{d.built}</p>
-                </li>
-              ))}
-            </ul>
+            <h3 className="mt-12 text-xl font-semibold">What the data changed</h3>
+            <div className="mt-5 overflow-hidden rounded-xl border border-line">
+              <div className="hidden grid-cols-2 bg-band md:grid">
+                <p className="meta px-5 py-3">What I saw</p>
+                <p className="meta px-5 py-3">What I built</p>
+              </div>
+              <ul className="divide-y divide-line">
+                {ips.dataChanged.map((d) => (
+                  <li key={d.saw} className="grid md:grid-cols-2">
+                    <p className="px-5 pt-4 text-muted md:py-4">{d.saw}</p>
+                    <p className="px-5 pt-2 pb-4 text-ink md:py-4">{d.built}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Part>
 
           <Part title="How I built it with Claude Code">
             <p className="measure">One person, no engineering team, a production system at paying events. These practices made that work:</p>
-            <ul className="measure mt-6 space-y-4 text-chalk-dim">
+            <ul className="measure mt-6 space-y-4">
               {ips.howBuilt.map((h) => (
-                <li key={h.t}><strong className="text-chalk">{h.t}</strong> {h.b}</li>
+                <li key={h.t}><strong className="text-ink">{h.t}</strong> <span className="text-ink-2">{h.b}</span></li>
               ))}
             </ul>
           </Part>
 
           <Part title="What I learned">
-            <ol className="measure space-y-6">
+            <ol className="measure space-y-5">
               {ips.learned.map((l, i) => (
                 <li key={l.t} className="grid grid-cols-[2.5rem_1fr]">
-                  <span className="font-hand text-2xl font-semibold text-answer">{i + 1}.</span>
-                  <p><strong className="font-hand text-xl font-semibold">{l.t}</strong> <span className="text-chalk-dim">{l.b}</span></p>
+                  <span className="meta pt-1">{String(i + 1).padStart(2, "0")}</span>
+                  <p><strong className="text-ink">{l.t}</strong> <span className="text-ink-2">{l.b}</span></p>
                 </li>
               ))}
             </ol>
@@ -193,20 +200,20 @@ export default function IpsCaseStudy() {
           <Part title="What’s next">
             <ul className="measure space-y-4">
               {ips.next.map((n) => (
-                <li key={n.t}><strong className="font-hand text-xl font-semibold">{n.t}</strong> <span className="text-chalk-dim">{n.b}</span></li>
+                <li key={n.t}><strong className="text-ink">{n.t}</strong> <span className="text-ink-2">{n.b}</span></li>
               ))}
             </ul>
           </Part>
 
           <Part title="What this shows about how I work">
-            <ul className="measure space-y-5">
+            <ul className="measure space-y-4">
               {ips.shows.map((s) => (
-                <li key={s.t}><strong className="font-hand text-xl font-semibold text-answer">{s.t}</strong> <span className="text-chalk-dim">{s.b}</span></li>
+                <li key={s.t}><strong className="text-ink">{s.t}</strong> <span className="text-ink-2">{s.b}</span></li>
               ))}
             </ul>
-            <div className="mt-12 flex flex-wrap gap-4">
-              <ChalkButton href={`mailto:${site.email}`} variant="primary">Email me</ChalkButton>
-              <ChalkButton href="/#work">See my product work</ChalkButton>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Button href={`mailto:${site.email}`}>Email me</Button>
+              <Button href="/#work" variant="secondary">See my product work</Button>
             </div>
           </Part>
         </div>

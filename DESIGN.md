@@ -1,253 +1,242 @@
 ---
 name: Stephen Donnelly
-description: "Show your work: a product manager's portfolio drawn on a classroom slate."
+description: "The work speaks first: a calm, white, classic PM portfolio where every case leads with a real outcome."
 colors:
-  slate: "#1d2824"
-  slate-2: "#24312c"
-  slate-3: "#2d3c36"
-  chalk: "#ecebe2"
-  chalk-dim: "#b9beb5"
-  chalk-faint: "#88948d"
-  answer: "#f3d66b"
-  correct: "#f4a9a0"
-  wood: "#6f4527"
-  wood-light: "#93603a"
-  wood-dark: "#4a2d18"
-  screen: "#f1efe8"
-  screen-ink: "#1d2824"
-  photo-paper: "#f4f1e8"
+  paper: "#ffffff"
+  band: "#f6f7f9"
+  ink: "#0c0e13"
+  ink-2: "#2a2f3a"
+  muted: "#5a6170"
+  line: "#e4e7ec"
+  line-strong: "#cfd4dc"
+  accent: "#2147d0"
+  accent-ink: "#1a39a8"
+  accent-soft: "#eef2fd"
 typography:
   display:
-    fontFamily: "Shantell Sans, Comic Neue, ui-rounded, sans-serif"
-    fontSize: "clamp(3rem, 6.2vw, 5rem)"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.75rem, 6.4vw, 5.25rem)"
     fontWeight: 600
     lineHeight: 1.02
-    letterSpacing: "-0.02em"
-    fontVariation: "\"INFM\" 40, \"BNCE\" 10"
+    letterSpacing: "-0.035em"
   headline:
-    fontFamily: "Shantell Sans, Comic Neue, ui-rounded, sans-serif"
-    fontSize: "clamp(2.5rem, 6vw, 4.5rem)"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 4vw, 3rem)"
     fontWeight: 600
-    lineHeight: 1
-    fontVariation: "\"INFM\" 40, \"BNCE\" 10"
+    lineHeight: 1.05
+    letterSpacing: "-0.03em"
   title:
-    fontFamily: "Shantell Sans, Comic Neue, ui-rounded, sans-serif"
-    fontSize: "clamp(1.75rem, 3vw, 2.5rem)"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.75rem, 3vw, 2.4rem)"
     fontWeight: 600
-    lineHeight: 1.1
-    fontVariation: "\"INFM\" 40, \"BNCE\" 10"
-  answer:
-    fontFamily: "Shantell Sans, Comic Neue, ui-rounded, sans-serif"
-    fontSize: "2.25rem"
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  card-title:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.3rem"
     fontWeight: 600
-    lineHeight: 1.2
-  label:
-    fontFamily: "Shantell Sans, Comic Neue, ui-rounded, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 600
-    lineHeight: 1.5
-  body:
-    fontFamily: "Atkinson Hyperlegible Next, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 400
-    lineHeight: 1.6
-  lead:
-    fontFamily: "Atkinson Hyperlegible Next, ui-sans-serif, system-ui, sans-serif"
+    lineHeight: 1.375
+    letterSpacing: "-0.01em"
+  lede:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 400
     lineHeight: 1.625
+  body:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  label:
+    fontFamily: "Geist Mono, ui-monospace, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "0.02em"
 rounded:
-  none: "0px"
-  sm: "4px"
+  lg: "8px"
+  xl: "12px"
+  2xl: "16px"
+  full: "9999px"
 spacing:
-  u: "12px"
-  frame: "10px"
-  gutter: "24px"
-  gutter-md: "48px"
-  rule: "48px"
-  board-max: "1176px"
+  gutter: "20px"
+  gutter-md: "40px"
+  card: "24px"
+  card-md: "28px"
+  section: "64px"
+  section-md: "96px"
+  container: "1160px"
 components:
   button-primary:
-    backgroundColor: "{colors.answer}"
-    textColor: "{colors.slate}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "12px 24px"
-    height: "48px"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.full}"
+    padding: "0 20px"
+    height: "44px"
   button-primary-hover:
-    backgroundColor: "{colors.chalk}"
-    textColor: "{colors.slate}"
-  button-outline:
-    textColor: "{colors.chalk}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "12px 24px"
-    height: "48px"
-  button-outline-hover:
-    backgroundColor: "rgb(236 235 226 / 0.1)"
-    textColor: "{colors.chalk}"
-  nav-rail:
-    backgroundColor: "{colors.wood}"
-    textColor: "{colors.chalk}"
-    height: "64px"
-  nav-contact:
-    backgroundColor: "{colors.chalk}"
-    textColor: "{colors.slate}"
-    rounded: "{rounded.none}"
-    padding: "0 16px"
-    height: "40px"
-  nav-contact-hover:
-    backgroundColor: "{colors.answer}"
-  taped-photo:
-    backgroundColor: "{colors.photo-paper}"
-    textColor: "{colors.slate}"
-    padding: "10px 10px 40px"
-  projector-screen:
-    backgroundColor: "{colors.screen}"
-    textColor: "{colors.screen-ink}"
-    padding: "20px 20px 48px"
+    backgroundColor: "{colors.accent}"
+  button-secondary:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    padding: "0 20px"
+    height: "44px"
+  case-card:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.xl}"
+    padding: "28px"
+  feature-card:
+    backgroundColor: "{colors.paper}"
+    rounded: "{rounded.2xl}"
+    padding: "40px"
+  callout:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "12px 16px"
+  chip:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.full}"
+    padding: "4px 12px"
+  contact-panel:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.2xl}"
+    padding: "64px 56px"
 ---
 
 # Design System: Stephen Donnelly
 
 ## Overview
 
-**Creative North Star: "Show Your Work"**
+**Creative North Star: "The Work Speaks First"**
 
-The whole site is one classroom slate. Every piece of product work is written up as a worked problem: the Given, the Work, and the Answer circled in chalk. A former K-5 teacher's career is not described in a cream-serif editorial portfolio or a white case-study-card grid; it is chalked onto a drenched green-black board inside a wooden frame, with a pull-down projector screen for video, masking-taped photographs, and a chalk tray for the footer.
+A calm, white, editorial-clean portfolio in the classic PM format. A hiring manager should be able to scan it in under a minute: headline, one paragraph, two actions, then case cards that each lead with a real outcome. The page stays quiet so the evidence (district counts, print counts, seconds saved) is the loudest thing on it.
 
-Proof is shown, never claimed. Numbers arrive as before-and-after corrections (the old value struck through in rose, an arrow, the new value circled in yellow), and earlier drafts stay on the board half-erased so the visitor can see what changed. The board is ruled like a handwriting board (a faint line every 48px) and the layout snaps to 12px units, so even the loose chalk hand sits on a strict grid.
+Everything is set in one family, Geist, with Geist Mono reserved for small meta. Sections alternate between pure white and a cool off-white band, separated by hairlines. One cobalt accent marks what you can act on and what was achieved; nothing else is colored. The craft of the site is part of the argument: it was designed, written and built with Claude Code, and it should feel shipped, not templated.
 
-The world rejects the editorial cream-and-serif portfolio, the white card grid, and any decoration that is not a classroom object. Chalk marks are drawn once, as the block they annotate enters view, and stay still afterward.
+This direction replaced an earlier chalkboard world at the owner's request ("I hate this design. Let's switch to the classic PM portfolio."). Rejected: gradient text, glassmorphism, eyebrow labels over headings, rows of big-number stat tiles, side-stripe accent borders, decorative illustration.
 
 **Key Characteristics:**
-- Drenched slate ground with smudges, chalk-dust grain and ruled guide lines; never a light page.
-- Two inks with fixed meanings: yellow for answers and calls to action, rose for corrections.
-- A chalk-print hand for everything written on the board; a hyperlegible sans for everything read.
-- Hand-drawn SVG marks (circle, underline, strike, arrow, tick, box) in place of icons and borders.
-- Physical classroom objects (wooden frame and rail, tape, projector screen, chalk tray) carry the chrome.
+- White page, cool band sections, near-black ink, hairline borders.
+- One accent (cobalt) for links, actions and outcome figures.
+- Geist for everything; Geist Mono only for tags, dates, stack and step numbers.
+- Outcomes written as sentences with the figure in accent ink, never as stat tiles.
+- Soft, consistent corners: 12px cards, 16px media and featured panels, pill buttons.
+- Flat: no shadows anywhere.
 
 ## Colors
 
-A dark, low-chroma slate drenched edge to edge, chalk off-whites for text, and two saturated chalk inks that each mean one thing.
+A near-monochrome palette of white, cool grey and near-black, with a single saturated cobalt that carries all meaning.
 
 ### Primary
-- **Answer Yellow** (#f3d66b): the circled answer. Circles around results, the "Answer" label, the second headline line ("Builder."), primary buttons, the email link, list numerals, focus rings and text selection. 10.6:1 on slate.
-
-### Secondary
-- **Correction Rose** (#f4a9a0): the teacher's red pen. Strike-throughs on "before" values, the inserted "Former" with its caret, and the "I erased the kiosk" note. Never used for actions.
+- **Cobalt** (#2147d0): Text links, the "Read the details" toggles, outcome figures inside sentences, the primary button hover, the timeline dots, focus rings, and the headline word "Builder." Nothing decorative.
+- **Deep Cobalt** (#1a39a8): Hover state for cobalt text links.
+- **Cobalt Wash** (#eef2fd): Background of the single "The bet" / "The thesis" callout, text selection, and the hover of the white button on the contact panel.
 
 ### Neutral
-- **Slate** (#1d2824): the board itself, and the ink on yellow and paper surfaces. Also the browser theme colour.
-- **Slate 2** (#24312c): the open mobile menu sheet.
-- **Slate 3** (#2d3c36): scrollbar thumb only.
-- **Chalk** (#ecebe2): primary text and headings, outline button frames, the Contact nav block. 12.7:1 on slate.
-- **Chalk Dim** (#b9beb5): secondary reading text, summaries, definitions, the "before" value. 8.0:1 on slate.
-- **Chalk Faint** (#88948d): placeholder tile labels and quiet notes (4.8:1 on slate, passes AA).
-- **Wood** (#6f4527), **Wood Light** (#93603a), **Wood Dark** (#4a2d18): the frame. Wood is the side frame and top nav rail, Wood Light the chalk tray and frame highlights, Wood Dark the page backdrop and footer band.
-- **Screen** (#f1efe8) with **Screen Ink** (#1d2824): the projector screen surface and its text.
-- **Photo Paper** (#f4f1e8): the white border of taped photographs (a literal in components, not an `@theme` token).
+- **Paper** (#ffffff): Page background, cards, buttons on bands.
+- **Band** (#f6f7f9): Alternating sections (Things I've built, About), video and photo placeholders, table headers.
+- **Ink** (#0c0e13): Headings, primary button fill, the contact panel.
+- **Ink 2** (#2a2f3a): Default body text.
+- **Muted** (#5a6170): Secondary copy, card summaries, nav links, meta labels, footer.
+- **Line** (#e4e7ec): Hairline borders, card outlines, section dividers.
+- **Line Strong** (#cfd4dc): Secondary button border, About strength rules, timeline spine, list markers.
 
 ### Named Rules
-**The Two Inks Rule.** Yellow means "this is the answer or the thing to do"; rose means "this was corrected". Never swap them and never introduce a third ink.
+**The One Accent Rule.** Cobalt is the only hue on the page, and it marks only links, actions and outcome figures. The headline word "Builder." is the one deliberate exception. Audit: any cobalt that is not clickable, not a figure, and not "Builder." is a defect.
 
-**The Drenched Board Rule.** The ground is always slate with its smudge, rule and grain layers. Light surfaces exist only as objects placed on the board (paper photos, the projector screen, a yellow button), never as page sections.
+**The Figure In The Sentence Rule.** A metric is always part of a sentence ("Median order to print cut from **31 to 9 seconds**."), with only the figure in semibold cobalt. Never a big number alone on a tile.
+
+### Contrast (checked against Paper, Band and Cobalt Wash)
+All text pairs pass WCAG AA. Muted is 6.22:1 on Paper, 5.80:1 on Band, 5.55:1 on Cobalt Wash. Cobalt is 7.30:1 on Paper, 6.81:1 on Band. Ink 2 is 13.4:1 on Paper. On the Ink contact panel, white at 75% is 10.9:1 and white at 70% is 9.6:1. No text failures. Non-text only: Line Strong as the secondary button border is 1.49:1 on Paper, and white at 30% as the contact panel's outline button border is 2.63:1 on Ink; both buttons are identified by their text labels, so this is noted, not a failure.
 
 ## Typography
 
-**Display Font:** Shantell Sans (variable, axes INFM 40 and BNCE 10), with Comic Neue and ui-rounded fallback. A legible chalk-print hand; under the `chalk` utility it is roughened by the `#chalk` SVG filter so it reads as chalk on slate.
-**Body Font:** Atkinson Hyperlegible Next, with ui-sans-serif and system-ui fallback. Chosen for legibility first, matching the site's visible WCAG commitment.
+**Sans Font:** Geist (via `next/font`, `--font-geist`), falling back to ui-sans-serif and system-ui. Neutral, precise, slightly technical; it reads as a product person who also ships.
+**Mono Font:** Geist Mono (`--font-geist-mono`), used only through the `meta` utility for small labels.
 
 ### Hierarchy
-- **Display** (600, clamp(3rem, 6.2vw, 5rem), line-height 1.02, tracking -0.02em): the three-line hero headline only. Contact and the case study title run larger (clamp(3rem, 9vw, 6rem), line-height 1).
-- **Headline** (600, clamp(2.5rem, 6vw, 4.5rem), line-height 1): section titles on the left five columns. Sentence-style headings (About, Video) use clamp(2.25rem, 4.2vw, 3.25rem) at line-height 1.08 with balanced wrapping.
-- **Title** (600, clamp(1.75rem, 3vw, 2.5rem), line-height 1.1): worked-problem titles, prefixed with a yellow numeral.
-- **Answer** (600, 1.6rem to 3rem in the hand): before-and-after values and big figures ("358 of 358").
-- **Label** (hand, 600, 1.125rem): Given, Work, Answer, button text, table headers, small board notes.
-- **Body** (400, 1.125rem, line-height 1.6, max 66ch): all reading copy. Leads step up to 1.25rem to 1.35rem.
+- **Display** (600, clamp(2.75rem, 6.4vw, 5.25rem), 1.02, -0.035em): The homepage headline "Product manager. Builder. Former teacher.", one line per phrase. Case study and How I built this titles use the same weight and tracking at clamp(2.75rem, 7vw, 5rem) and clamp(2.5rem, 6vw, 4.5rem). The contact heading uses clamp(2.25rem, 5vw, 4rem).
+- **Headline** (600, clamp(2rem, 4vw, 3rem), 1.05, -0.03em): Main section headings (Product work, Things I've built, Through the lens), left column of a 5/7 split with the intro to the right.
+- **Title** (600, clamp(1.75rem, 3vw, 2.4rem), leading-tight, -0.02em): Sticky left-column headings (video, About) and the Instant Photo Share feature title. Case study part headings run slightly smaller at clamp(1.5rem, 2.4vw, 1.9rem).
+- **Card title** (600, 1.3rem, snug, -0.01em): Case card and secondary build card headings. Small subheads ("How I work", "What I bring") are 1.25rem semibold.
+- **Lede** (400, 1.125rem rising to 1.25rem, relaxed): Hero subhead and page intros, capped at the `measure` (66ch).
+- **Body** (400, 1.0625rem, 1.65): Everything else, in Ink 2 or Muted.
+- **Label** (Geist Mono 400, 0.75rem, 1.4, 0.02em, Muted): The `meta` utility. Card tags, dates, stack, step and decision numbers, table column labels.
 
 ### Named Rules
-**The Written vs Read Rule.** Anything the teacher would write on the board (headings, labels, answers, numerals, notes) uses the hand; anything a visitor reads as a paragraph uses Atkinson. A paragraph is never set in the hand.
+**The Mono Is Meta Rule.** Geist Mono appears only at label size for facts about a thing (tag, date, stack, number), never for headings or sentences.
 
-**The Measure Rule.** Reading text never runs wider than 66ch (the `measure` utility).
+**The Measure Rule.** Running prose never exceeds 66ch (`measure`).
 
 ## Layout
 
-- **Board container:** `board` utility, max width 1176px, centred, side padding 24px, 48px from 768px up.
-- **Grid:** 12 columns from 768px. Section intros put the heading in 5 columns and the intro in 7; worked problems do the same (title and summary 5, Given/Work/Answer 7). Hero headline spans 9 columns, taped headshot and worked proof take 3. Case study parts use 4 and 8 with the title sticky at top 112px.
-- **Rhythm:** spacing snaps to the 12px unit (`--spacing-u`); section padding 64px, 96px from 768px; problem rows 48px, 64px from 768px. The body background rules a faint line every 48px (four units).
-- **Separators:** dashed chalk rules (`border-dashed`, chalk at 25% opacity) between worked problems and case study parts; a solid 2px chalk rule at 40% boxes the featured Instant Photo Share problem.
-- **Breakpoints:** Tailwind defaults in use: 640px (sm), 768px (md, main layout switch and nav collapse), 1024px (lg, erased drafts and the How I Work arrows appear).
-- **Frame:** a fixed 10px wood border runs down both sides of the viewport above content; anchor scroll offset is 84px to clear the sticky 64px nav rail.
+A single centered container (`wrap`: max 1160px, 20px side padding, 40px from 768px up). Sections use a 12-column grid at md and above, most often a 5/7 split (heading left, intro right) or a 4/8 split with a sticky left heading at `top-24`. Sections are 64px tall padding on mobile, 96px from md; they are separated either by a hairline top border on white or by switching to the Band background. Card grids use a 20px gap: case cards go 1, 2, then 3 columns (md, lg); build cards go 2. The sticky nav is 64px; anchor scroll padding is 5rem. Breakpoints are Tailwind defaults (sm 640px, md 768px, lg 1024px). The first viewport on desktop shows the headline, subhead, both actions and the headshot, with the top of "Product work" peeking above the fold.
 
 ## Elevation & Depth
 
-The board is flat; depth belongs only to physical objects placed on it or fixed around it. Chalk marks and text sit on the surface with no shadow.
+Flat. There are no shadows in the system. Depth comes only from tonal layering (white cards on the Band, a Band-tinted side panel inside the feature card, the Ink contact panel) and hairline borders. The sticky nav is solid white; there is no translucency anywhere.
 
-**Shadow Vocabulary:**
-- **Object drop** (`0 18px 30px -12px rgb(0 0 0 / 0.7)`): the taped headshot. Photo tiles use `0 14px 24px -12px rgb(0 0 0 / 0.7)`.
-- **Projector drop** (`0 24px 40px -18px rgb(0 0 0 / 0.75)`): the pull-down screen; its roller uses `0 6px 10px -4px rgb(0 0 0 / 0.6)`.
-- **Rail** (`inset 0 -1px 0 #93603a, 0 6px 14px -6px rgb(0 0 0 / 0.6)`): the sticky nav rail over the board.
-- **Tape** (`0 1px 2px rgb(0 0 0 / 0.35)`): masking tape strips.
-- **Frame bevel** (inset 1px wood-light highlights plus `inset ±6px 0 12px -6px rgb(0 0 0 / 0.55)`): the side frame.
-
-**The Objects Cast Shadows Rule.** Only real classroom objects (photo, screen, tape, wood, chalk sticks) get a shadow. Text, chalk marks, buttons and content blocks never do.
+**The Hairline Rule.** Separation is a 1px Line border or a background change, never a shadow.
 
 ## Shapes
 
-Square corners throughout; the world's irregularity comes from hand-drawn paths, slight rotations and clip-paths, not radii.
-
-- **Chalk boxes:** outline buttons are framed by a drawn SVG rectangle (`ChalkFrame`) with wobbling sides, not a CSS border.
-- **Torn chalk block:** the primary button is clipped to a slightly skewed quadrilateral (`polygon(0.6% 4%, 99% 0, 100% 92%, 1% 100%)`).
-- **Taped tilt:** photos rotate between -1.5deg and 2.5deg; tape strips are clipped to a ragged five-point polygon and rotated.
-- **Radii in use:** none on buttons and surfaces; 4px on nav link hover areas; 2px on the focus outline; full rounding only on the projector roller, pull ring and timeline dots.
+Soft, consistent corners. Small inline surfaces (callout, photos, placeholders) take 8px; cards and the How I work strip take 12px; media frames, the headshot, the feature card and the contact panel take 16px; buttons, chips and the play glyph are full pills or circles. The headshot is a 4:5 rounded rectangle; video frames are 16:9. Borders are always 1px; dashed borders are reserved for "coming soon" placeholders.
 
 ## Components
 
 ### Buttons
-A chalk box for secondary actions, a solid block of yellow chalk for the one primary action.
-- **Primary** (`ChalkButton variant="primary"`): Answer Yellow fill, slate hand lettering at 1.125rem 600, 48px min height, 12px 24px padding, skewed clip-path. Hover fills with chalk; active nudges down 1px; transition 300ms ease-out on background, colour and transform.
-- **Outline** (default): chalk text inside a drawn `ChalkFrame`; hover lays a 10% chalk dust fill. Same size and motion as primary.
-- **Focus:** global 2px dashed yellow outline, 4px offset.
+Quiet, pill-shaped, 44px minimum height, 20px horizontal padding, 0.95rem medium.
+- **Primary:** Ink fill, white text, turns Cobalt on hover. Used for the one main action in a group (Email me, Read the case study).
+- **Secondary:** White fill, Line Strong 1px border, Ink text; border darkens to Ink on hover.
+- **Pending:** Dashed Line Strong border, Muted text, no fill. Stands in for assets not yet supplied (demo video, resume).
+- **On Ink:** On the contact panel, primary is white fill with Ink text (hover Cobalt Wash) and outlines use white at 30% (hover solid white).
+- Focus everywhere is a 2px Cobalt outline offset 3px with a 4px radius.
 
 ### Navigation
-The top rail of the board's wooden frame: sticky, 64px, wood with a fine grain gradient and the rail shadow. Name in the hand at 1.25rem; links in Atkinson at 0.95rem chalk/90, turning yellow and underlined (6px offset) on hover; a Contact block in solid chalk with slate hand lettering that turns yellow on hover. Below 768px a two-bar toggle (44px target) opens a slate-2 sheet of hand-set links at 1.5rem with chalk/15 dividers.
+Sticky, 64px, solid white with a bottom hairline. Name left in semibold Ink; Muted links (hover Ink) and an Ink pill "Contact" on the right. Below md it collapses to a two-bar toggle (44px target) that opens a full-width list with hairline rows.
 
-### Worked Problem (signature)
-A numbered problem row: yellow numeral and hand title with a dim summary on the left; a definition list on the right with hand labels **Given**, **Work** and a yellow **Answer**, whose value is a before-and-after (`Struck` before, yellow `Arrow`, `Circled` after) or a sentence with one phrase circled.
+### Case card (signature)
+The unit of the classic PM format. White, 1px Line border, 12px radius, 24px padding (28px from md). Anatomy, top to bottom: mono tag, card title, Muted one-line summary, an outcome sentence above a hairline (1.05rem medium Ink with figures in semibold Cobalt), and a native `details` toggle in Cobalt ("Read the details" / "Hide the details") revealing The problem, What I did, and Result as a definition list.
 
-### Chalk Marks
-`Circled`, `Underlined`, `Struck`, `Arrow`, `Tick`, `ChalkFrame`: absolutely positioned SVG paths in chalk, answer or correct ink, roughened by the `#chalk-stroke` filter, `aria-hidden`. They draw in once (stroke-dashoffset, 900ms `cubic-bezier(0.16, 1, 0.3, 1)`, staggered by `--delay`) when `DrawObserver` sees them enter view; marks already in the first viewport draw on load. `Struck` adds a screen-reader "from".
+### Feature card
+The Instant Photo Share panel. 16px radius, Line border, split 7/5: left holds title, tagline, problem, a Cobalt Wash callout ("The bet:") and two buttons; right is a Band-tinted panel with a hairline-divided list of outcome sentences and stack chips.
 
-### Erased Draft
-An earlier lesson or flow left on the board in the hand at 16% opacity, blurred 1.4px and masked by a diagonal gradient, `aria-hidden` and unselectable. Used for the "Today's lesson" ghost in the hero and the old kiosk flow beside its replacement.
+### Chips
+Stack items. White pill, Line border, 4px by 12px padding, 0.875rem Ink 2.
 
-### Taped Photo
-Photo Paper frame (10px, 40px bottom margin holding a hand caption in slate), two `Tape` strips, slight rotation, object drop shadow. Placeholders are dashed chalk/30 tiles with tape at 70% and a faint hand label.
+### Callout
+One per context for the central bet or thesis. Cobalt Wash background, 8px radius, Ink text with a semibold lead-in. No border.
 
-### Projector Screen
-A grey gradient roller (20px, overhanging 12px each side) above a Screen surface padded 12px to 20px with a deep bottom margin, a grey bottom bar, pull cord and ring. Holds the video or a placeholder on #e7e4da with Screen Ink text.
+### Contact panel
+Ink panel, 16px radius, large white heading, white at 75% body, the email address as a large underlined link, then the button row.
 
-### Chalk Tray (footer)
-A 24px Wood Light ledge holding a chalk stick, a yellow stick and an eraser, then a Wood Dark band with name, a "built with Claude Code" credit linking to /how-i-built-this, and underlined Email and LinkedIn links that turn yellow on hover.
+### Media frame
+16:9, 16px radius. When the video is missing it shows a Band placeholder with a Line border, a 56px Ink circle with a white play triangle, and a Muted note.
+
+### Footer
+Top hairline, Muted small text, links hover to Ink, including "Built with Claude Code" pointing to the How I built this page.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** write every proof as a worked problem: Given, Work, and an Answer circled in Answer Yellow (#f3d66b).
-- **Do** show change as before and after: `Struck` in Correction Rose (#f4a9a0), an arrow, then the `Circled` new value.
-- **Do** leave a half-erased earlier draft beside a pivot when the story is "what changed".
-- **Do** keep reading copy in Atkinson Hyperlegible Next at 1.125rem / 1.6 within 66ch, in Chalk (#ecebe2) or Chalk Dim (#b9beb5).
-- **Do** snap spacing to the 12px unit and keep the board inside its 1176px container and wood frame.
-- **Do** make every chalk mark `aria-hidden`, draw it once, and render it fully drawn under `prefers-reduced-motion`.
-- **Do** keep copy first person, plain and specific with no em dashes; when describing how this site or Instant Photo Share was built, say "Claude Code", not "AI".
+- **Do** lead every case card with a tag, a title, a one-line summary and an outcome sentence.
+- **Do** put figures inside sentences, in semibold Cobalt (#2147d0), and only real, cleared figures.
+- **Do** keep Cobalt for links, actions and outcome figures, with "Builder." in the headline as the one exception.
+- **Do** say "Claude Code", not "AI", when describing how this site and Instant Photo Share were built.
+- **Do** write in plain first person, with commas, colons, or periods where an em dash might go.
+- **Do** separate with 1px Line (#e4e7ec) hairlines or a Band (#f6f7f9) background, and keep text at 66ch.
+- **Do** use Geist Mono only through the `meta` utility for tags, dates, stack and numbers.
+- **Do** keep 44px targets, the 2px Cobalt focus outline, and the reduced-motion override.
 
 ### Don't:
-- **Don't** introduce light page sections, cream backgrounds, serif display type or white card grids; light surfaces are objects on the board only.
-- **Don't** use yellow for anything that is not an answer or an action, or rose for anything that is not a correction.
-- **Don't** set paragraphs in Shantell Sans or apply the `#chalk` filter to body text.
-- **Don't** put shadows on text, buttons, chalk marks or content blocks; only physical objects cast them.
-- **Don't** use icon fonts or glyph icons; draw the mark as a chalk path instead.
-- **Don't** add eyebrow labels above headings; the heading itself is chalked straight onto the board.
-- **Don't** use Chalk Faint (#88948d) for long reading text; keep body copy in Chalk or Chalk Dim.
-- **Don't** animate chalk marks in loops or on hover; they draw once and stay.
+- **Don't** use em dashes anywhere in copy.
+- **Don't** add eyebrow labels (small caps or mono kickers) over section headings.
+- **Don't** use side-stripe borders (a thick colored left or right border on cards, callouts or quotes).
+- **Don't** build rows of big-number stat tiles; a figure always lives in a sentence.
+- **Don't** introduce a second accent color, gradient text, or glassmorphism panels.
+- **Don't** add shadows; the system is flat.
+- **Don't** set headings or body copy in Geist Mono.

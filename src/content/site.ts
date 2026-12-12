@@ -71,10 +71,10 @@ export type WorkItem = {
   problem?: string;
   did: string;
   result?: string;
-  /** A truthful before-and-after drawn as a struck "before" and a circled "after". */
-  shift?: { before: string; after: string };
-  /** a phrase already in `result` to circle as the answer */
-  circle?: string;
+  /** One-sentence outcome shown on the card. */
+  outcome: string;
+  /** Phrases inside `outcome` set in accent ink. */
+  figures: string[];
   tag: string;
 };
 
@@ -85,58 +85,65 @@ export const work = {
     {
       tag: "Launch",
       title: "Launching a new learning platform to districts",
+      outcome: "Nearly 100 districts in year one, at 75% utilization.",
+      figures: ["Nearly 100 districts", "75% utilization"],
       summary:
         "Took TCM’s reading intervention program digital and got nearly 100 districts using it in year one.",
       problem:
         "Focused Instruction: Reading, TCM’s K-8 reading intervention program, was the first product on a brand-new learning platform, with teacher and student access, assessments and reporting.",
       did: "Owned the digital product from discovery through launch, including dozens of in-person sessions watching teachers and students use the platform before release, Spanish-edition support, and integrations with district rostering and single sign-on.",
-      circle: "Nearly 100 school districts",
       result:
         "Nearly 100 school districts in the first year, at 75% utilization, with a renewal pipeline built into every sales rep’s workflow.",
     },
     {
       tag: "Operations",
       title: "Rebuilding district onboarding from scratch",
+      outcome: "Onboarding cut from several weeks to as little as one day, with 67 cases run in a single quarter.",
+      figures: ["as little as one day", "67 cases"],
       summary: "Replaced weeks of email and calls with one self-serve setup form.",
       problem:
         "Getting a district from “purchased” to “using it” meant weeks of back-and-forth email and one-on-one calls, run by IT.",
       did: "Took onboarding over from IT and rebuilt it around a Salesforce-triggered setup form that routes each district to the right path: automatic rostering, manual rostering, or teacher access codes. When an integration broke for single schools buying without a district, I diagnosed it and designed an onboarding path that works without it.",
-      shift: { before: "several weeks", after: "as little as one day" },
       result:
         "Onboarding dropped from several weeks to as little as one day, and one-on-one meetings with districts dropped to almost none. I ran 67 onboarding cases in a single quarter on the new process while shifting the work to customer service with SOPs and self-serve tools.",
     },
     {
       tag: "0 to 1",
       title: "Designing a platform for PreK teachers",
+      outcome: "Launched for back-to-school 2025.",
+      figures: ["back-to-school 2025"],
       summary: "Took Explore & Learn from early wireframes to a working teacher platform.",
       problem:
         "PreK teachers work very differently from K-12 teachers, and TCM’s PreK program needed a teacher experience built for them.",
       did: "Prototyped and led development of the Explore & Learn teacher platform from early wireframes through development (2024 to 2025), grounded in Science of Reading frameworks.",
-      shift: { before: "early wireframes", after: "launched" },
       result: "Launched for back-to-school 2025.",
     },
     {
       tag: "Accessibility",
       title: "Making accessibility the default",
+      outcome: "Every new TCM digital product now meets or exceeds WCAG standards at launch.",
+      figures: ["meets or exceeds WCAG"],
       summary: "Moved accessibility from a late fix to the first step.",
       did: "Lead WCAG audits and remediation across TCM’s digital products with internal teams and outside vendors, and moved accessibility to the start of product creation.",
-      shift: { before: "a late fix", after: "the first step" },
       result: "Every new TCM digital product now meets or exceeds WCAG standards at launch.",
     },
     {
       tag: "Data",
       title: "Reporting teachers can act on",
+      outcome: "Social Studies Knowledge Adventures launched Grade 2 in Q2 2026 and Grade 1 in Q3 2026.",
+      figures: ["Grade 2 in Q2 2026", "Grade 1 in Q3 2026"],
       summary: "Turned raw assessment results into standards-aligned views.",
       did: "Designed teacher and administrator reporting in Figma that turns student assessment results into standards-aligned views educators can act on. Also launched Social Studies Knowledge Adventures on a new content app, Grade 2 in Q2 2026 and Grade 1 in Q3 2026.",
     },
     {
       tag: "Internal tools",
       title: "Building internal tools with AI",
+      outcome: "A time tracking app now used across the company.",
+      figures: ["used across the company"],
       summary: "No engineers on staff, so I built the tools myself.",
       problem:
         "Repetitive manual work was eating hours across teams, with no in-house engineers to automate it.",
       did: "Built tools with AI coding tools: a time tracking app adopted company-wide, support ticket triage and routing, a district setup link builder, and browser automation for bulk standards tagging. Also built an AI media pipeline that produces images, video and audio faster and cheaper than freelancers, with human review of every output.",
-      circle: "used across the company",
       result:
         "A time tracking app now used across the company, with better time-tracking compliance and hours saved for every team.",
     },
@@ -196,5 +203,5 @@ export const photography = {
 
 export const contact = {
   heading: "Let’s talk product.",
-  body: "I’m always happy to talk about EdTech, building products with AI, or what teachers really need from the tools they use. Say hello.",
+  body: "I’m always happy to talk about EdTech, building products with Claude Code, or what teachers really need from the tools they use. Say hello.",
 };

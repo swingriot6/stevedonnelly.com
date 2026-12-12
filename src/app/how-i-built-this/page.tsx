@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Underlined } from "@/components/chalk/marks";
 
 export const metadata: Metadata = {
   title: "How I built this site",
@@ -15,24 +14,24 @@ const facts = [
 
 export default function HowIBuiltThis() {
   return (
-    <article className="pt-12 pb-28 md:pt-20 md:pb-36">
-      <div className="board">
-        <Link href="/#built" className="font-hand text-lg text-chalk-dim underline hover:text-answer">
-          Back to things I&rsquo;ve built
+    <article className="pt-12 pb-24 md:pt-20 md:pb-32">
+      <div className="wrap">
+        <Link href="/#built" className="text-[0.95rem] text-muted hover:text-ink">
+          <span aria-hidden>&larr;</span> Back to things I&rsquo;ve built
         </Link>
-        <h1 className="chalk mt-8 max-w-[16ch] text-[clamp(2.75rem,7vw,5rem)] leading-[1.04] font-semibold">
-          How I built this site with <Underlined>Claude Code</Underlined>
+        <h1 className="mt-8 max-w-[18ch] text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.04] font-semibold tracking-[-0.035em]">
+          How I built this site with Claude Code
         </h1>
-        <p className="measure mt-10 text-xl">
+        <p className="measure mt-8 text-xl leading-relaxed">
           I designed, wrote and built this site myself with Claude Code, treating it like any other product: a clear
           audience, a written brief, content rules, and a running log of every build decision. The full write-up is
           coming soon.
         </p>
-        <dl className="measure mt-14 space-y-6">
+        <dl className="measure mt-12 divide-y divide-line border-y border-line">
           {facts.map((f) => (
-            <div key={f.k}>
-              <dt className="font-hand text-xl font-semibold text-answer">{f.k}</dt>
-              <dd className="mt-1 text-chalk-dim">{f.v}</dd>
+            <div key={f.k} className="grid gap-1 py-5 sm:grid-cols-3 sm:gap-6">
+              <dt className="font-semibold text-ink">{f.k}</dt>
+              <dd className="text-muted sm:col-span-2">{f.v}</dd>
             </div>
           ))}
         </dl>
