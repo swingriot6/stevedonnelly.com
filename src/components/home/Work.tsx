@@ -1,40 +1,55 @@
 import { work } from "@/content/site";
-import { SectionHeader } from "../Section";
+import { Arrow, Circled, Struck } from "../chalk/marks";
 
 export function Work() {
   return (
-    <section id="work" className="border-t border-line bg-paper-2/60 py-24 md:py-36">
-      <div className="container-x">
-        <SectionHeader index="02" label="Product work" title="Product work" intro={work.intro} />
+    <section id="work" className="py-16 md:py-24">
+      <div className="board">
+        <div className="grid gap-8 md:grid-cols-12 md:gap-6">
+          <h2 className="chalk text-[clamp(2.5rem,6vw,4.5rem)] leading-none font-semibold md:col-span-5">Product work</h2>
+          <p className="measure text-chalk md:col-span-7 md:pt-3">{work.intro}</p>
+        </div>
 
-        <ol className="mt-16 grid gap-5 md:mt-24 md:grid-cols-2">
+        <ol className="mt-16 md:mt-24">
           {work.items.map((item, i) => (
             <li
               key={item.title}
-              className="reveal group flex flex-col rounded-2xl border border-line bg-paper p-7 transition-all duration-500 hover:-translate-y-1 hover:border-ink/30 hover:shadow-[0_24px_60px_-30px_rgba(21,20,15,0.35)] md:p-10"
+              className="grid gap-6 border-t border-dashed border-chalk/25 py-12 md:grid-cols-12 md:gap-6 md:py-16"
             >
-              <div className="flex items-center justify-between">
-                <span className="eyebrow rounded-full bg-accent-soft px-3 py-1 text-accent">{item.tag}</span>
-                <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
+              <div className="md:col-span-5">
+                <h3 className="chalk text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] font-semibold text-balance">
+                  <span className="text-answer">{i + 1}.</span> {item.title}
+                </h3>
+                <p className="mt-4 text-lg text-chalk-dim">{item.summary}</p>
               </div>
-              <h3 className="mt-8 font-serif text-3xl leading-[1.08] tracking-tight md:text-4xl">{item.title}</h3>
-              <p className="mt-3 text-lg leading-snug text-ink-2 italic">{item.summary}</p>
 
-              <dl className="mt-8 space-y-5 border-t border-line pt-6 text-[0.95rem] leading-relaxed">
+              <dl className="measure space-y-5 md:col-span-7">
                 {item.problem && (
                   <div>
-                    <dt className="eyebrow text-muted">Problem</dt>
-                    <dd className="mt-1.5 text-ink-2">{item.problem}</dd>
+                    <dt className="font-hand text-lg font-semibold text-chalk">Given</dt>
+                    <dd className="mt-1 text-chalk-dim">{item.problem}</dd>
                   </div>
                 )}
                 <div>
-                  <dt className="eyebrow text-muted">What I did</dt>
-                  <dd className="mt-1.5 text-ink-2">{item.did}</dd>
+                  <dt className="font-hand text-lg font-semibold text-chalk">Work</dt>
+                  <dd className="mt-1 text-chalk-dim">{item.did}</dd>
                 </div>
-                {item.result && (
-                  <div>
-                    <dt className="eyebrow text-accent">Result</dt>
-                    <dd className="mt-1.5 font-medium text-ink">{item.result}</dd>
+                {(item.shift || item.result) && (
+                  <div className="pt-2">
+                    <dt className="font-hand text-lg font-semibold text-answer">Answer</dt>
+                    {item.shift && (
+                      <dd className="mt-3 font-hand text-[1.6rem] leading-snug font-semibold text-chalk">
+                        <Struck>{item.shift.before}</Struck>{" "}
+                        <span className="whitespace-nowrap">
+                          <Arrow color="answer" className="mx-2" delay={500} /> <Circled delay={800}>{item.shift.after}</Circled>
+                        </span>
+                      </dd>
+                    )}
+                    {item.result && (
+                      <dd className={`${item.shift ? "mt-4" : "mt-2"} text-chalk`}>
+                        <ResultText text={item.result} circle={item.circle} />
+                      </dd>
+                    )}
                   </div>
                 )}
               </dl>
@@ -42,24 +57,34 @@ export function Work() {
           ))}
         </ol>
 
-        <div className="reveal mt-24">
-          <p className="eyebrow text-muted">How I work</p>
-          <ol className="mt-6 grid border-t border-ink md:grid-cols-4">
+        {/* how I work, as a flow drawn on the board */}
+        <div className="border-t border-dashed border-chalk/25 pt-14">
+          <h3 className="chalk text-3xl font-semibold">How I work</h3>
+          <ol className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {work.howIWork.map((h, i) => (
-              <li
-                key={h.word}
-                className={`py-6 md:py-8 ${i > 0 ? "border-t border-line md:border-t-0 md:border-l md:pl-6" : ""} md:pr-6`}
-              >
-                <p className="flex items-baseline gap-3">
-                  <span className="font-mono text-xs text-accent">{i + 1}</span>
-                  <span className="font-serif text-4xl tracking-tight md:text-5xl">{h.word}</span>
+              <li key={h.word} className="relative">
+                <p className="chalk flex items-center gap-3 text-[2.25rem] leading-none font-semibold text-answer">
+                  {h.word}
+                  {i < work.howIWork.length - 1 && <Arrow className="hidden text-chalk lg:inline-block" delay={200 + i * 200} />}
                 </p>
-                <p className="mt-2 text-muted">{h.line}</p>
+                <p className="mt-3 text-chalk-dim">{h.line}</p>
               </li>
             ))}
           </ol>
         </div>
       </div>
     </section>
+  );
+}
+
+function ResultText({ text, circle }: { text: string; circle?: string }) {
+  const at = circle ? text.indexOf(circle) : -1;
+  if (!circle || at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <Circled delay={500}>{circle}</Circled>
+      {text.slice(at + circle.length)}
+    </>
   );
 }

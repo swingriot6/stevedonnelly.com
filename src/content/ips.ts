@@ -46,7 +46,7 @@ export const ips = {
     {
       when: "April",
       title: "Spec first, then a fast MVP",
-      body: "I started with a written architecture spec meant to be handed straight to an AI agent: a browser-based folder watcher that uploads every new image, a hosted gallery behind a QR code, and a mobile-first download experience. I chose the stack for cost and speed (R2 because it has no egress fees, which matters when guests download full-size images). A working MVP existed two days after the first commit. Within a week I’d added the first feature beyond the spec: an iPad check-in page and a live queue that routed each guest’s photos to them automatically by filename.",
+      body: "I started with a written architecture spec meant to be handed straight to Claude Code: a browser-based folder watcher that uploads every new image, a hosted gallery behind a QR code, and a mobile-first download experience. I chose the stack for cost and speed (R2 because it has no egress fees, which matters when guests download full-size images). A working MVP existed two days after the first commit. Within a week I’d added the first feature beyond the spec: an iPad check-in page and a live queue that routed each guest’s photos to them automatically by filename.",
     },
     {
       when: "May to June",

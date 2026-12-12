@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const links = [
   { href: "/#about", label: "About" },
@@ -11,77 +10,55 @@ const links = [
   { href: "/#photography", label: "Photography" },
 ];
 
+/** The top rail of the board's wooden frame. */
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  // Pages with a dark header get light nav text until the bar becomes solid.
-  const onDark = pathname.startsWith("/work/") && !scrolled && !open;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open
-          ? "border-b border-line/80 bg-paper/85 backdrop-blur-md"
-          : "border-b border-transparent"
-      } ${onDark ? "text-white" : "text-ink"}`}
-    >
-      <nav className="container-x flex h-16 items-center justify-between" aria-label="Main">
-        <Link href="/" className="group flex items-baseline gap-2" onClick={() => setOpen(false)}>
-          <span className="font-serif text-2xl leading-none tracking-tight">Stephen Donnelly</span>
-          <span className="hidden h-1.5 w-1.5 rounded-full bg-accent transition-transform group-hover:scale-150 sm:inline-block" />
+    <header className="sticky top-0 z-50 bg-wood text-chalk shadow-[inset_0_-1px_0_var(--color-wood-light),0_6px_14px_-6px_rgb(0_0_0/0.6)] [background-image:repeating-linear-gradient(92deg,rgb(0_0_0/0.07)_0_2px,transparent_2px_9px,rgb(255_255_255/0.03)_9px_11px,transparent_11px_23px)]">
+      <nav className="board flex h-16 items-center justify-between" aria-label="Main">
+        <Link href="/" onClick={() => setOpen(false)} className="font-hand text-xl font-semibold tracking-tight">
+          Stephen Donnelly
         </Link>
-
-        <ul className="hidden items-center gap-8 text-sm md:flex">
+        <ul className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className={`transition-colors hover:text-accent ${onDark ? "text-white/75" : "text-ink-2"}`}>
+              <Link
+                href={l.href}
+                className="rounded-sm px-3 py-2 text-[0.95rem] text-chalk/90 underline-offset-[6px] transition-colors hover:text-answer hover:underline"
+              >
                 {l.label}
               </Link>
             </li>
           ))}
-          <li>
+          <li className="ml-3">
             <Link
               href="/#contact"
-              className={`rounded-full px-4 py-2 transition-colors hover:bg-accent hover:text-white ${onDark ? "bg-white text-ink" : "bg-ink text-paper"}`}
+              className="inline-flex min-h-10 items-center bg-chalk px-4 font-hand font-semibold text-slate transition-colors hover:bg-answer"
             >
               Contact
             </Link>
           </li>
         </ul>
-
         <button
           type="button"
-          className="relative h-10 w-10 md:hidden"
+          className="relative grid h-11 w-11 place-items-center md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((o) => !o)}
         >
-          <span
-            className={`absolute left-2 right-2 h-px bg-current transition-transform ${open ? "top-1/2 rotate-45" : "top-[40%]"}`}
-          />
-          <span
-            className={`absolute left-2 right-2 h-px bg-current transition-transform ${open ? "top-1/2 -rotate-45" : "top-[60%]"}`}
-          />
+          <span className={`absolute h-0.5 w-6 bg-chalk transition-transform ${open ? "rotate-45" : "-translate-y-1.5"}`} />
+          <span className={`absolute h-0.5 w-6 bg-chalk transition-transform ${open ? "-rotate-45" : "translate-y-1.5"}`} />
         </button>
       </nav>
-
       {open && (
-        <ul id="mobile-menu" className="container-x flex flex-col gap-1 pb-6 md:hidden">
+        <ul id="mobile-menu" className="board flex flex-col bg-slate-2 pb-4 md:hidden">
           {[...links, { href: "/#contact", label: "Contact" }].map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block border-b border-line py-3 font-serif text-3xl"
+                className="block border-b border-chalk/15 py-3 font-hand text-2xl"
               >
                 {l.label}
               </Link>

@@ -11,7 +11,7 @@ export const site = {
   youtubeChannel: null as string | null,
   introVideo: null as { src: string; poster: string; captions?: string } | null,
   description:
-    "Stephen Donnelly is a K-12 EdTech product manager who builds. He pairs 15 years of classroom experience with hands-on, AI-assisted product development to take ideas from a blank page to products teachers and students rely on.",
+    "Stephen Donnelly is a K-12 EdTech product manager who builds. He pairs 15 years of classroom experience with hands-on product development with Claude Code to take ideas from a blank page to products teachers and students rely on.",
 };
 
 export const hero = {
@@ -71,6 +71,10 @@ export type WorkItem = {
   problem?: string;
   did: string;
   result?: string;
+  /** A truthful before-and-after drawn as a struck "before" and a circled "after". */
+  shift?: { before: string; after: string };
+  /** a phrase already in `result` to circle as the answer */
+  circle?: string;
   tag: string;
 };
 
@@ -86,6 +90,7 @@ export const work = {
       problem:
         "Focused Instruction: Reading, TCM’s K-8 reading intervention program, was the first product on a brand-new learning platform, with teacher and student access, assessments and reporting.",
       did: "Owned the digital product from discovery through launch, including dozens of in-person sessions watching teachers and students use the platform before release, Spanish-edition support, and integrations with district rostering and single sign-on.",
+      circle: "Nearly 100 school districts",
       result:
         "Nearly 100 school districts in the first year, at 75% utilization, with a renewal pipeline built into every sales rep’s workflow.",
     },
@@ -96,6 +101,7 @@ export const work = {
       problem:
         "Getting a district from “purchased” to “using it” meant weeks of back-and-forth email and one-on-one calls, run by IT.",
       did: "Took onboarding over from IT and rebuilt it around a Salesforce-triggered setup form that routes each district to the right path: automatic rostering, manual rostering, or teacher access codes. When an integration broke for single schools buying without a district, I diagnosed it and designed an onboarding path that works without it.",
+      shift: { before: "several weeks", after: "as little as one day" },
       result:
         "Onboarding dropped from several weeks to as little as one day, and one-on-one meetings with districts dropped to almost none. I ran 67 onboarding cases in a single quarter on the new process while shifting the work to customer service with SOPs and self-serve tools.",
     },
@@ -106,6 +112,7 @@ export const work = {
       problem:
         "PreK teachers work very differently from K-12 teachers, and TCM’s PreK program needed a teacher experience built for them.",
       did: "Prototyped and led development of the Explore & Learn teacher platform from early wireframes through development (2024 to 2025), grounded in Science of Reading frameworks.",
+      shift: { before: "early wireframes", after: "launched" },
       result: "Launched for back-to-school 2025.",
     },
     {
@@ -113,6 +120,7 @@ export const work = {
       title: "Making accessibility the default",
       summary: "Moved accessibility from a late fix to the first step.",
       did: "Lead WCAG audits and remediation across TCM’s digital products with internal teams and outside vendors, and moved accessibility to the start of product creation.",
+      shift: { before: "a late fix", after: "the first step" },
       result: "Every new TCM digital product now meets or exceeds WCAG standards at launch.",
     },
     {
@@ -128,6 +136,7 @@ export const work = {
       problem:
         "Repetitive manual work was eating hours across teams, with no in-house engineers to automate it.",
       did: "Built tools with AI coding tools: a time tracking app adopted company-wide, support ticket triage and routing, a district setup link builder, and browser automation for bulk standards tagging. Also built an AI media pipeline that produces images, video and audio faster and cheaper than freelancers, with human review of every output.",
+      circle: "used across the company",
       result:
         "A time tracking app now used across the company, with better time-tracking compliance and hours saved for every team.",
     },

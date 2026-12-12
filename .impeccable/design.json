@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T11:33:33+00:00",
+  "title": "Design System: Stephen Donnelly",
+  "extensions": {
+    "colorMeta": {
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "oklch(26.5% 0.017 170.7)",
+        "tonalRamp": [
+          "#050d0a",
+          "#1d2824",
+          "#3a4541",
+          "#5a6460",
+          "#7c8581",
+          "#9fa7a4",
+          "#c4cbc8",
+          "#eaf0ee"
+        ]
+      },
+      "slate-2": {
+        "role": "neutral",
+        "displayName": "Slate 2",
+        "canonical": "oklch(29.9% 0.020 169.5)",
+        "tonalRamp": [
+          "#050d0a",
+          "#1c2823",
+          "#394540",
+          "#596460",
+          "#7a8581",
+          "#9ea8a4",
+          "#c3cbc8",
+          "#e9f0ed"
+        ]
+      },
+      "slate-3": {
+        "role": "neutral",
+        "displayName": "Slate 3",
+        "canonical": "oklch(34.1% 0.022 168.6)",
+        "tonalRamp": [
+          "#040e0a",
+          "#1b2823",
+          "#374640",
+          "#57655f",
+          "#798680",
+          "#9da8a3",
+          "#c2ccc8",
+          "#e8f1ed"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "oklch(93.8% 0.012 101.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#42423f",
+          "#62615d",
+          "#83837d",
+          "#a6a59e",
+          "#cac9c2",
+          "#f0efe6"
+        ]
+      },
+      "chalk-dim": {
+        "role": "neutral",
+        "displayName": "Chalk Dim",
+        "canonical": "oklch(79.5% 0.014 130.8)",
+        "tonalRamp": [
+          "#0a0c09",
+          "#242622",
+          "#40433e",
+          "#5f625d",
+          "#80847d",
+          "#a2a79f",
+          "#c6cbc2",
+          "#ecf0e8"
+        ]
+      },
+      "chalk-faint": {
+        "role": "neutral",
+        "displayName": "Chalk Faint",
+        "canonical": "oklch(62.1% 0.017 160.3)",
+        "tonalRamp": [
+          "#080c0a",
+          "#202723",
+          "#3c443f",
+          "#5a645e",
+          "#7a867f",
+          "#9da8a2",
+          "#c2ccc6",
+          "#e8f1ec"
+        ]
+      },
+      "answer": {
+        "role": "primary",
+        "displayName": "Answer Yellow",
+        "canonical": "oklch(87.9% 0.131 94.4)",
+        "tonalRamp": [
+          "#110a00",
+          "#2e2400",
+          "#4e410a",
+          "#716020",
+          "#958135",
+          "#bca44b",
+          "#e3c862",
+          "#ffee8b"
+        ]
+      },
+      "correct": {
+        "role": "secondary",
+        "displayName": "Correction Rose",
+        "canonical": "oklch(80.5% 0.090 26.8)",
+        "tonalRamp": [
+          "#180504",
+          "#391c19",
+          "#5c3632",
+          "#82534d",
+          "#aa716a",
+          "#d49189",
+          "#fdb4ab",
+          "#ffdbd2"
+        ]
+      },
+      "wood": {
+        "role": "neutral",
+        "displayName": "Wood",
+        "canonical": "oklch(43.2% 0.073 55.0)",
+        "tonalRamp": [
+          "#1b0400",
+          "#3b1b02",
+          "#5e371b",
+          "#80573a",
+          "#a0795f",
+          "#c09d85",
+          "#e2c2ad",
+          "#ffe8d6"
+        ]
+      },
+      "wood-light": {
+        "role": "neutral",
+        "displayName": "Wood Light",
+        "canonical": "oklch(53.6% 0.085 56.4)",
+        "tonalRamp": [
+          "#1b0300",
+          "#3c1b00",
+          "#5f3717",
+          "#845430",
+          "#a77652",
+          "#c89a7a",
+          "#e9c0a3",
+          "#ffe6cd"
+        ]
+      },
+      "wood-dark": {
+        "role": "neutral",
+        "displayName": "Wood Dark",
+        "canonical": "oklch(32.8% 0.054 55.5)",
+        "tonalRamp": [
+          "#190500",
+          "#381e0a",
+          "#573b26",
+          "#765b48",
+          "#967c6b",
+          "#b7a091",
+          "#d9c5b7",
+          "#fcebe0"
+        ]
+      },
+      "screen": {
+        "role": "neutral",
+        "displayName": "Screen",
+        "canonical": "oklch(95.2% 0.010 93.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262523",
+          "#43423f",
+          "#62615e",
+          "#83827e",
+          "#a6a5a0",
+          "#cbc9c3",
+          "#f0eee7"
+        ]
+      },
+      "photo-paper": {
+        "role": "neutral",
+        "displayName": "Photo Paper",
+        "canonical": "oklch(95.8% 0.012 91.5)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423e",
+          "#63615d",
+          "#84827d",
+          "#a7a59e",
+          "#ccc9c1",
+          "#f1eee5"
+        ]
+      },
+      "screen-ink": {
+        "role": "neutral",
+        "displayName": "Screen Ink",
+        "canonical": "oklch(26.5% 0.017 170.7)",
+        "tonalRamp": [
+          "#050d0a",
+          "#1d2824",
+          "#3a4541",
+          "#5a6460",
+          "#7c8581",
+          "#9fa7a4",
+          "#c4cbc8",
+          "#eaf0ee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline and page titles only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Worked-problem and card titles."
+      },
+      "answer": {
+        "displayName": "Answer",
+        "purpose": "Before-and-after values and big figures in the hand."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Given / Work / Answer labels, buttons, table headers, board notes."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading copy, max 66ch."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Section intros and subheads."
+      }
+    },
+    "shadows": [
+      {
+        "name": "object-drop",
+        "value": "0 18px 30px -12px rgb(0 0 0 / 0.7)",
+        "purpose": "Taped headshot."
+      },
+      {
+        "name": "photo-drop",
+        "value": "0 14px 24px -12px rgb(0 0 0 / 0.7)",
+        "purpose": "Photography wall tiles."
+      },
+      {
+        "name": "projector-drop",
+        "value": "0 24px 40px -18px rgb(0 0 0 / 0.75)",
+        "purpose": "Projector screen surface."
+      },
+      {
+        "name": "roller",
+        "value": "0 6px 10px -4px rgb(0 0 0 / 0.6)",
+        "purpose": "Projector roller case."
+      },
+      {
+        "name": "rail",
+        "value": "inset 0 -1px 0 var(--color-wood-light), 0 6px 14px -6px rgb(0 0 0 / 0.6)",
+        "purpose": "Sticky nav rail."
+      },
+      {
+        "name": "tape",
+        "value": "0 1px 2px rgb(0 0 0 / 0.35)",
+        "purpose": "Masking tape strips."
+      },
+      {
+        "name": "frame-bevel",
+        "value": "inset 1px 0 0 var(--color-wood-light), inset -1px 0 0 var(--color-wood-light), inset 6px 0 12px -6px rgb(0 0 0 / 0.55), inset -6px 0 12px -6px rgb(0 0 0 / 0.55)",
+        "purpose": "Side wood frame."
+      },
+      {
+        "name": "tray",
+        "value": "inset 0 2px 0 rgb(255 255 255 / 0.12), inset 0 -8px 10px -6px rgb(0 0 0 / 0.45)",
+        "purpose": "Footer chalk tray ledge."
+      }
+    ],
+    "motion": [
+      {
+        "name": "chalk-draw",
+        "value": "stroke-dashoffset 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 150ms)",
+        "purpose": "Chalk marks draw once on entering view; disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "button",
+        "value": "background-color, color, transform 300ms ease-out; active translateY(1px)",
+        "purpose": "Chalk buttons."
+      },
+      {
+        "name": "scroll",
+        "value": "scroll-behavior: smooth; scroll-padding-top: 84px",
+        "purpose": "Anchor navigation; auto under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "surfaceTextures": {
+      "board": "slate + three fixed radial chalk smudges (rgb(236 235 226 / 0.03 to 0.045)) + 48px repeating guide rule at 0.035",
+      "grain": "fixed fractal-noise SVG at 0.09 opacity, mix-blend-mode screen",
+      "filters": {
+        "chalk": "feTurbulence 0.85 / displacement 1.6 / alpha holes; lettering",
+        "chalk-stroke": "feTurbulence 1.2 / displacement 2.2 / alpha holes; drawn marks"
+      },
+      "erased": "hand face, opacity 0.16, blur(1.4px) url(#chalk), diagonal mask, aria-hidden"
+    },
+    "focus": {
+      "value": "2px dashed var(--color-answer), offset 4px, radius 2px"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Chalk Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per block: a skewed block of yellow chalk.",
+      "html": "<div class=\"ds-board\"><a class=\"ds-btn ds-btn-primary\" href=\"#\">Email me</a></div>",
+      "css": ":host{--color-slate:#1d2824;--color-slate-2:#24312c;--color-chalk:#ecebe2;--color-chalk-dim:#b9beb5;--color-chalk-faint:#88948d;--color-answer:#f3d66b;--color-correct:#f4a9a0;--color-wood:#6f4527;--color-wood-light:#93603a;--color-wood-dark:#4a2d18;--color-screen:#f1efe8;--color-screen-ink:#1d2824;--font-hand:'Shantell Sans','Comic Neue',ui-rounded,sans-serif;--font-sans:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;} .ds-board{background:#1d2824;padding:24px;} .ds-btn{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:12px 24px;font-family:var(--font-hand);font-size:1.125rem;font-weight:600;letter-spacing:-0.025em;text-decoration:none;border:0;transition:background-color .3s ease-out,color .3s ease-out,transform .3s ease-out;cursor:pointer;} .ds-btn:active{transform:translateY(1px);} .ds-btn:focus-visible{outline:2px dashed #f3d66b;outline-offset:4px;border-radius:2px;} .ds-btn-primary{background:#f3d66b;color:#1d2824;clip-path:polygon(0.6% 4%,99% 0,100% 92%,1% 100%);} .ds-btn-primary:hover{background:#ecebe2;}"
+    },
+    {
+      "name": "Outline Chalk Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions: chalk lettering inside a hand-drawn box.",
+      "html": "<div class=\"ds-board\"><a class=\"ds-btn ds-btn-outline\" href=\"#\"><svg class=\"ds-frame\" viewBox=\"0 0 200 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\" fill=\"none\" stroke=\"#ecebe2\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M4 6 C60 3 140 5 197 3 C198 34 196 66 198 96 C140 98 60 95 3 97 C2 66 4 34 2 4\"/></svg>Watch my story</a></div>",
+      "css": ":host{--color-slate:#1d2824;--color-slate-2:#24312c;--color-chalk:#ecebe2;--color-chalk-dim:#b9beb5;--color-chalk-faint:#88948d;--color-answer:#f3d66b;--color-correct:#f4a9a0;--color-wood:#6f4527;--color-wood-light:#93603a;--color-wood-dark:#4a2d18;--color-screen:#f1efe8;--color-screen-ink:#1d2824;--font-hand:'Shantell Sans','Comic Neue',ui-rounded,sans-serif;--font-sans:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;} .ds-board{background:#1d2824;padding:24px;} .ds-btn{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:12px 24px;font-family:var(--font-hand);font-size:1.125rem;font-weight:600;letter-spacing:-0.025em;text-decoration:none;border:0;transition:background-color .3s ease-out,color .3s ease-out,transform .3s ease-out;cursor:pointer;} .ds-btn:active{transform:translateY(1px);} .ds-btn:focus-visible{outline:2px dashed #f3d66b;outline-offset:4px;border-radius:2px;} .ds-btn-outline{background:transparent;color:#ecebe2;} .ds-btn-outline:hover{background:rgb(236 235 226 / 0.1);} .ds-frame{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);overflow:visible;pointer-events:none;}"
+    },
+    {
+      "name": "Nav Rail",
+      "kind": "nav",
+      "refersTo": "nav-rail",
+      "description": "Sticky top rail of the wooden frame with links and a chalk Contact block.",
+      "html": "<header class=\"ds-rail\"><nav class=\"ds-rail-in\" aria-label=\"Main\"><a class=\"ds-name\" href=\"#\">Stephen Donnelly</a><ul class=\"ds-links\"><li><a class=\"ds-link\" href=\"#\">About</a></li><li><a class=\"ds-link\" href=\"#\">Product work</a></li><li><a class=\"ds-link\" href=\"#\">Built</a></li><li><a class=\"ds-contact\" href=\"#\">Contact</a></li></ul></nav></header>",
+      "css": ":host{--color-slate:#1d2824;--color-slate-2:#24312c;--color-chalk:#ecebe2;--color-chalk-dim:#b9beb5;--color-chalk-faint:#88948d;--color-answer:#f3d66b;--color-correct:#f4a9a0;--color-wood:#6f4527;--color-wood-light:#93603a;--color-wood-dark:#4a2d18;--color-screen:#f1efe8;--color-screen-ink:#1d2824;--font-hand:'Shantell Sans','Comic Neue',ui-rounded,sans-serif;--font-sans:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;} .ds-rail{background-color:#6f4527;background-image:repeating-linear-gradient(92deg,rgb(0 0 0/.07) 0 2px,transparent 2px 9px,rgb(255 255 255/.03) 9px 11px,transparent 11px 23px);color:#ecebe2;box-shadow:inset 0 -1px 0 #93603a,0 6px 14px -6px rgb(0 0 0/.6);} .ds-rail-in{display:flex;height:64px;align-items:center;justify-content:space-between;padding:0 24px;} .ds-name{font-family:var(--font-hand);font-size:1.25rem;font-weight:600;color:#ecebe2;text-decoration:none;} .ds-links{display:flex;gap:4px;align-items:center;list-style:none;margin:0;padding:0;} .ds-link{display:block;padding:8px 12px;border-radius:4px;font-family:var(--font-sans);font-size:.95rem;color:rgb(236 235 226/.9);text-decoration:none;text-underline-offset:6px;transition:color .15s;} .ds-link:hover{color:#f3d66b;text-decoration:underline;} .ds-contact{display:inline-flex;align-items:center;min-height:40px;margin-left:12px;padding:0 16px;background:#ecebe2;color:#1d2824;font-family:var(--font-hand);font-weight:600;text-decoration:none;transition:background-color .15s;} .ds-contact:hover{background:#f3d66b;} .ds-link:focus-visible,.ds-contact:focus-visible,.ds-name:focus-visible{outline:2px dashed #f3d66b;outline-offset:4px;}"
+    },
+    {
+      "name": "Worked Problem",
+      "kind": "custom",
+      "description": "Signature row: numbered hand title, then Given, Work and a before-and-after Answer.",
+      "html": "<div class=\"ds-board\"><article class=\"ds-wp\"><div><h3 class=\"ds-wp-title\"><span class=\"ds-yel\">2.</span> Rebuilding district onboarding</h3><p class=\"ds-dim\">Replaced weeks of manual setup.</p></div><dl class=\"ds-wp-dl\"><dt class=\"ds-lab\">Given</dt><dd class=\"ds-dim\">Setup took weeks per district.</dd><dt class=\"ds-lab\">Work</dt><dd class=\"ds-dim\">Rebuilt the flow end to end.</dd><dt class=\"ds-lab ds-yel\">Answer</dt><dd class=\"ds-ans\"><span class=\"ds-struck\">several weeks<svg class=\"ds-strike\" viewBox=\"0 0 200 40\" preserveAspectRatio=\"none\" aria-hidden=\"true\" fill=\"none\" stroke=\"#f4a9a0\" stroke-width=\"2\" stroke-linecap=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M2 30 C60 22 130 14 198 8 M4 12 C70 16 140 24 196 34\"/></svg></span> <span class=\"ds-arr\"><svg class=\"ds-arrow\" viewBox=\"0 0 64 24\" preserveAspectRatio=\"none\" aria-hidden=\"true\" fill=\"none\" stroke=\"#f3d66b\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M2 13 C20 11 40 12 60 12 M48 3 C53 7 57 9 61 12 C56 15 52 18 47 22\"/></svg></span> <span class=\"ds-circ\">as little as one day<svg class=\"ds-circle\" viewBox=\"0 0 200 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\" fill=\"none\" stroke=\"#f3d66b\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M150 12 C108 0 34 4 12 30 C-6 52 18 88 82 94 C140 99 194 84 197 54 C200 26 160 8 112 8 C88 8 70 11 58 15\"/></svg></span></dd></dl></article></div>",
+      "css": ":host{--color-slate:#1d2824;--color-slate-2:#24312c;--color-chalk:#ecebe2;--color-chalk-dim:#b9beb5;--color-chalk-faint:#88948d;--color-answer:#f3d66b;--color-correct:#f4a9a0;--color-wood:#6f4527;--color-wood-light:#93603a;--color-wood-dark:#4a2d18;--color-screen:#f1efe8;--color-screen-ink:#1d2824;--font-hand:'Shantell Sans','Comic Neue',ui-rounded,sans-serif;--font-sans:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;} .ds-board{background:#1d2824;padding:24px;color:#ecebe2;font-family:var(--font-sans);font-size:1.125rem;line-height:1.6;} .ds-wp{display:grid;grid-template-columns:5fr 7fr;gap:24px;border-top:1px dashed rgb(236 235 226/.25);padding:48px 0;} .ds-wp-title{margin:0;font-family:var(--font-hand);font-size:2rem;line-height:1.1;font-weight:600;} .ds-yel{color:#f3d66b;} .ds-dim{color:#b9beb5;margin:4px 0 20px;} .ds-lab{font-family:var(--font-hand);font-size:1.125rem;font-weight:600;} .ds-wp-dl{margin:0;} .ds-ans{margin:12px 0 0;font-family:var(--font-hand);font-size:1.6rem;font-weight:600;line-height:1.4;} .ds-struck,.ds-circ{position:relative;display:inline-block;} .ds-struck{color:#b9beb5;} .ds-circ{padding:0 .35em;white-space:nowrap;} .ds-arr{position:relative;display:inline-block;width:1.6em;height:.7em;margin:0 8px;vertical-align:middle;} .ds-strike{position:absolute;left:-.1em;top:18%;width:calc(100% + .2em);height:64%;overflow:visible;} .ds-circle{position:absolute;left:-.25em;top:-.3em;width:calc(100% + .5em);height:calc(100% + .6em);overflow:visible;} .ds-arrow{position:absolute;inset:0;width:100%;height:100%;}"
+    },
+    {
+      "name": "Taped Photo",
+      "kind": "card",
+      "refersTo": "taped-photo",
+      "description": "A photograph on paper, taped to the board at a slight tilt.",
+      "html": "<div class=\"ds-board\"><figure class=\"ds-photo\"><span class=\"ds-tape ds-tape-l\"></span><span class=\"ds-tape ds-tape-r\"></span><div class=\"ds-img\"></div><figcaption class=\"ds-cap\">Pittsburgh, PA</figcaption></figure></div>",
+      "css": ":host{--color-slate:#1d2824;--color-slate-2:#24312c;--color-chalk:#ecebe2;--color-chalk-dim:#b9beb5;--color-chalk-faint:#88948d;--color-answer:#f3d66b;--color-correct:#f4a9a0;--color-wood:#6f4527;--color-wood-light:#93603a;--color-wood-dark:#4a2d18;--color-screen:#f1efe8;--color-screen-ink:#1d2824;--font-hand:'Shantell Sans','Comic Neue',ui-rounded,sans-serif;--font-sans:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;} .ds-board{background:#1d2824;padding:24px;padding:48px;} .ds-photo{position:relative;width:240px;margin:0;padding:10px 10px 40px;background:#f4f1e8;rotate:2.5deg;box-shadow:0 18px 30px -12px rgb(0 0 0/.7);} .ds-img{aspect-ratio:4/5;background:#2d3c36;} .ds-cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:var(--font-hand);color:#1d2824;} .ds-tape{position:absolute;top:-12px;z-index:1;width:80px;height:24px;background:rgb(230 220 194/.85);box-shadow:0 1px 2px rgb(0 0 0/.35);clip-path:polygon(2% 8%,98% 0,100% 88%,4% 100%,0 52%);} .ds-tape-l{left:24px;rotate:-8deg;} .ds-tape-r{right:16px;rotate:6deg;}"
+    },
+    {
+      "name": "Projector Screen",
+      "kind": "custom",
+      "refersTo": "projector-screen",
+      "description": "Pull-down screen holding video or its placeholder.",
+      "html": "<div class=\"ds-board\"><div class=\"ds-roller\"></div><div class=\"ds-screen\"><div class=\"ds-ph\"><p>Video coming soon</p></div><div class=\"ds-bar\"></div></div></div>",
+      "css": ":host{--color-slate:#1d2824;--color-slate-2:#24312c;--color-chalk:#ecebe2;--color-chalk-dim:#b9beb5;--color-chalk-faint:#88948d;--color-answer:#f3d66b;--color-correct:#f4a9a0;--color-wood:#6f4527;--color-wood-light:#93603a;--color-wood-dark:#4a2d18;--color-screen:#f1efe8;--color-screen-ink:#1d2824;--font-hand:'Shantell Sans','Comic Neue',ui-rounded,sans-serif;--font-sans:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;} .ds-board{background:#1d2824;padding:24px;padding:24px 36px 64px;} .ds-roller{position:relative;z-index:1;margin:0 -12px;height:20px;border-radius:9999px;background:linear-gradient(to bottom,#c9c8c2,#8e8d87,#5b5a55);box-shadow:0 6px 10px -4px rgb(0 0 0/.6);} .ds-screen{position:relative;background:#f1efe8;padding:20px 20px 48px;box-shadow:0 24px 40px -18px rgb(0 0 0/.75);} .ds-ph{display:grid;place-items:center;aspect-ratio:16/9;background:#e7e4da;color:#1d2824;font-family:var(--font-sans);font-size:1.125rem;} .ds-bar{position:absolute;left:0;right:0;bottom:0;height:8px;background:#8e8d87;}"
+    },
+    {
+      "name": "Circled Answer",
+      "kind": "custom",
+      "description": "The circled answer that ends the hero's worked proof.",
+      "html": "<div class=\"ds-board\"><p class=\"ds-a\">A. <span class=\"ds-circ\">Yes.<svg class=\"ds-circle\" viewBox=\"0 0 200 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\" fill=\"none\" stroke=\"#f3d66b\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M150 12 C108 0 34 4 12 30 C-6 52 18 88 82 94 C140 99 194 84 197 54 C200 26 160 8 112 8 C88 8 70 11 58 15\"/></svg></span></p></div>",
+      "css": ":host{--color-slate:#1d2824;--color-slate-2:#24312c;--color-chalk:#ecebe2;--color-chalk-dim:#b9beb5;--color-chalk-faint:#88948d;--color-answer:#f3d66b;--color-correct:#f4a9a0;--color-wood:#6f4527;--color-wood-light:#93603a;--color-wood-dark:#4a2d18;--color-screen:#f1efe8;--color-screen-ink:#1d2824;--font-hand:'Shantell Sans','Comic Neue',ui-rounded,sans-serif;--font-sans:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;} .ds-board{background:#1d2824;padding:24px;} .ds-a{margin:0;font-family:var(--font-hand);font-size:1.5rem;font-weight:600;color:#ecebe2;} .ds-circ{position:relative;display:inline-block;padding:0 .35em;} .ds-circle{position:absolute;left:-.25em;top:-.3em;width:calc(100% + .5em);height:calc(100% + .6em);overflow:visible;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Show Your Work",
+    "overview": "The whole site is one classroom slate. Every piece of product work is written up as a worked problem: the Given, the Work, and the Answer circled in chalk. A former K-5 teacher's career is not described in a cream-serif editorial portfolio or a white case-study-card grid; it is chalked onto a drenched green-black board inside a wooden frame, with a pull-down projector screen for video, masking-taped photographs, and a chalk tray for the footer.\n\nProof is shown, never claimed. Numbers arrive as before-and-after corrections (the old value struck through in rose, an arrow, the new value circled in yellow), and earlier drafts stay on the board half-erased so the visitor can see what changed. The board is ruled like a handwriting board (a faint line every 48px) and the layout snaps to 12px units, so even the loose chalk hand sits on a strict grid.\n\nThe world rejects the editorial cream-and-serif portfolio, the white card grid, and any decoration that is not a classroom object. Chalk marks are drawn once, as the block they annotate enters view, and stay still afterward.",
+    "keyCharacteristics": [
+      "Drenched slate ground with smudges, chalk-dust grain and ruled guide lines; never a light page.",
+      "Two inks with fixed meanings: yellow for answers and calls to action, rose for corrections.",
+      "A chalk-print hand for everything written on the board; a hyperlegible sans for everything read.",
+      "Hand-drawn SVG marks (circle, underline, strike, arrow, tick, box) in place of icons and borders.",
+      "Physical classroom objects (wooden frame and rail, tape, projector screen, chalk tray) carry the chrome."
+    ],
+    "rules": [
+      {
+        "name": "The Two Inks Rule",
+        "body": "Yellow means \"this is the answer or the thing to do\"; rose means \"this was corrected\". Never swap them and never introduce a third ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Drenched Board Rule",
+        "body": "The ground is always slate with its smudge, rule and grain layers. Light surfaces exist only as objects placed on the board (paper photos, the projector screen, a yellow button), never as page sections.",
+        "section": "colors"
+      },
+      {
+        "name": "The Written vs Read Rule",
+        "body": "Anything the teacher would write on the board (headings, labels, answers, numerals, notes) uses the hand; anything a visitor reads as a paragraph uses Atkinson. A paragraph is never set in the hand.",
+        "section": "typography"
+      },
+      {
+        "name": "The Measure Rule",
+        "body": "Reading text never runs wider than 66ch (the `measure` utility).",
+        "section": "typography"
+      },
+      {
+        "name": "The Objects Cast Shadows Rule",
+        "body": "Only real classroom objects (photo, screen, tape, wood, chalk sticks) get a shadow. Text, chalk marks, buttons and content blocks never do.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** write every proof as a worked problem: Given, Work, and an Answer circled in Answer Yellow (#f3d66b).",
+      "**Do** show change as before and after: `Struck` in Correction Rose (#f4a9a0), an arrow, then the `Circled` new value.",
+      "**Do** leave a half-erased earlier draft beside a pivot when the story is \"what changed\".",
+      "**Do** keep reading copy in Atkinson Hyperlegible Next at 1.125rem / 1.6 within 66ch, in Chalk (#ecebe2) or Chalk Dim (#b9beb5).",
+      "**Do** snap spacing to the 12px unit and keep the board inside its 1176px container and wood frame.",
+      "**Do** make every chalk mark `aria-hidden`, draw it once, and render it fully drawn under `prefers-reduced-motion`.",
+      "**Do** keep copy first person, plain and specific with no em dashes; when describing how this site or Instant Photo Share was built, say \"Claude Code\", not \"AI\"."
+    ],
+    "donts": [
+      "**Don't** introduce light page sections, cream backgrounds, serif display type or white card grids; light surfaces are objects on the board only.",
+      "**Don't** use yellow for anything that is not an answer or an action, or rose for anything that is not a correction.",
+      "**Don't** set paragraphs in Shantell Sans or apply the `#chalk` filter to body text.",
+      "**Don't** put shadows on text, buttons, chalk marks or content blocks; only physical objects cast them.",
+      "**Don't** use icon fonts or glyph icons; draw the mark as a chalk path instead.",
+      "**Don't** add eyebrow labels above headings; the heading itself is chalked straight onto the board.",
+      "**Don't** use Chalk Faint (#88948d) for long reading text; keep body copy in Chalk or Chalk Dim.",
+      "**Don't** animate chalk marks in loops or on hover; they draw once and stay."
+    ]
+  }
+}

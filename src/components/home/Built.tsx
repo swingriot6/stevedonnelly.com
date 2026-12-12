@@ -1,86 +1,83 @@
 import Link from "next/link";
 import { built } from "@/content/site";
-import { SectionHeader } from "../Section";
-import { PrintStationMock } from "../PrintStationMock";
+import { ChalkButton } from "../chalk/Button";
+import { Arrow, Circled, Struck } from "../chalk/marks";
 
 export function Built() {
   const ips = built.ips;
   return (
-    <section id="built" className="py-24 md:py-36">
-      <div className="container-x">
-        <SectionHeader index="03" label="Things I’ve built" title="Things I’ve built" intro={built.intro} />
+    <section id="built" className="py-16 md:py-24">
+      <div className="board">
+        <div className="grid gap-8 md:grid-cols-12 md:gap-6">
+          <h2 className="chalk text-[clamp(2.5rem,6vw,4.5rem)] leading-none font-semibold md:col-span-5">
+            Things I&rsquo;ve built
+          </h2>
+          <p className="measure text-chalk md:col-span-7 md:pt-3">{built.intro}</p>
+        </div>
 
-        {/* Featured: Instant Photo Share */}
-        <article className="reveal mt-16 overflow-hidden rounded-3xl bg-night text-white md:mt-24">
-          <div className="grid md:grid-cols-12">
-            <div className="flex flex-col p-8 md:col-span-7 md:p-14">
-              <p className="eyebrow flex items-center gap-3 text-white/50">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-                Featured · In production since Oct 2026
-              </p>
-              <h3 className="mt-6 font-serif text-5xl leading-[0.98] tracking-tight md:text-7xl">{ips.name}</h3>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{ips.tagline}</p>
-
-              <div className="mt-8 max-w-xl space-y-4 text-white/60">
-                <p>{ips.problem}</p>
-                <p className="border-l-2 border-accent pl-4 text-white/85">
-                  <span className="text-white">The thesis:</span> {ips.thesis}
-                </p>
-              </div>
-
-              <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-8">
-                {ips.stats.map((s) => (
-                  <div key={s.label}>
-                    <dt className="font-serif text-3xl tracking-tight md:text-4xl">{s.value}</dt>
-                    <dd className="mt-1 text-xs leading-snug text-white/50 md:text-sm">{s.label}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              <ul className="mt-8 flex flex-wrap gap-2">
-                {ips.stack.map((t) => (
-                  <li key={t} className="rounded-full border border-white/15 px-3 py-1 font-mono text-xs text-white/60">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-10 flex flex-wrap gap-3">
-                <Link
-                  href="/work/instant-photo-share"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-ink transition-colors hover:bg-accent hover:text-white"
-                >
-                  Read the case study <span aria-hidden>→</span>
-                </Link>
-                {ips.demoVideo ? (
-                  <a
-                    href={ips.demoVideo}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 hover:border-white"
-                  >
-                    Watch a demo
-                  </a>
-                ) : (
-                  <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-white/20 px-5 py-3 text-white/45">
-                    Demo video coming soon
-                  </span>
-                )}
-              </div>
+        {/* Instant Photo Share: the big worked problem on the board */}
+        <article className="relative mt-16 grid gap-12 border-y-2 border-chalk/40 py-14 md:mt-24 md:grid-cols-12 md:gap-6 md:py-20">
+          <div className="md:col-span-6">
+            <h3 className="chalk text-[clamp(2.5rem,5.4vw,4rem)] leading-[1.02] font-semibold">{ips.name}</h3>
+            <p className="measure mt-6 text-xl text-chalk">{ips.tagline}</p>
+            <p className="measure mt-6 text-chalk-dim">{ips.problem}</p>
+            <p className="measure mt-6 font-hand text-xl leading-snug text-answer">
+              <span className="font-semibold">The thesis:</span> {ips.thesis}
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <ChalkButton href="/work/instant-photo-share" variant="primary">
+                Read the case study
+              </ChalkButton>
+              {ips.demoVideo ? (
+                <ChalkButton href={ips.demoVideo}>Watch a demo</ChalkButton>
+              ) : (
+                <span className="text-chalk-dim">60-second demo coming soon</span>
+              )}
             </div>
-            <div className="relative min-h-[28rem] border-t border-white/10 bg-[radial-gradient(ellipse_at_60%_30%,#2c47c755,transparent_60%)] md:col-span-5 md:border-t-0 md:border-l">
-              <PrintStationMock />
+          </div>
+
+          {/* the pivot, drawn: the old flow half-erased, the new one over it */}
+          <div className="relative md:col-span-6 md:pl-6">
+            <div aria-hidden className="erased text-[1.7rem] leading-relaxed">
+              <p>QR card → kiosk → print</p>
+              <p className="pl-10">card table · kiosk line</p>
             </div>
+            <p className="mt-3 font-hand text-lg text-correct">October: I erased the kiosk.</p>
+            <p className="chalk mt-4 text-[1.7rem] leading-snug font-semibold">
+              guest&rsquo;s own phone <Arrow /> sign in <Arrow /> print
+            </p>
+
+            <dl className="mt-12 space-y-7">
+              <div>
+                <dt className="text-chalk-dim">Median time from order to print</dt>
+                <dd className="mt-1 font-hand text-4xl font-semibold">
+                  <Struck>31 s</Struck> <Arrow color="answer" className="mx-1" delay={400} /> <Circled delay={700}>9 s</Circled>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-chalk-dim">Prints confirmed by the printer, three fully reviewed events</dt>
+                <dd className="mt-1 font-hand text-4xl font-semibold text-answer">358 of 358</dd>
+              </div>
+              <div>
+                <dt className="text-chalk-dim">In production</dt>
+                <dd className="mt-1 font-hand text-3xl font-semibold">5 live events since October 2026</dd>
+              </div>
+            </dl>
+            <p className="mt-10 text-chalk-dim">
+              Built with {ips.stack.slice(0, -1).join(", ")} and {ips.stack.at(-1)}.
+            </p>
           </div>
         </article>
 
-        <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <div className="mt-6 grid gap-x-6 gap-y-14 pt-10 md:grid-cols-2">
           {built.others.map((o) => (
-            <article key={o.name} className="reveal flex flex-col rounded-2xl border border-line p-8 md:p-10">
-              <p className="eyebrow text-muted">{o.kicker}</p>
-              <h3 className="mt-4 font-serif text-4xl tracking-tight">{o.name}</h3>
-              <p className="mt-4 flex-1 leading-relaxed text-ink-2">{o.body}</p>
+            <article key={o.name}>
+              <h3 className="chalk text-3xl font-semibold">{o.name}</h3>
+              <p className="mt-1 font-hand text-lg text-chalk-dim">{o.kicker}</p>
+              <p className="measure mt-4 text-chalk">{o.body}</p>
               {"href" in o && o.href && (
-                <Link href={o.href} className="mt-6 inline-flex items-center gap-2 text-accent hover:underline">
-                  {o.cta} <span aria-hidden>→</span>
+                <Link href={o.href} className="mt-5 inline-block font-hand text-lg font-semibold text-answer underline">
+                  {o.cta}
                 </Link>
               )}
             </article>

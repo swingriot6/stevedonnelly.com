@@ -1,104 +1,173 @@
 @import "tailwindcss";
 
+/*
+  World: a classroom slate. Drenched slate ground, chalk inks, a wooden frame and tray.
+  Ruling: faint horizontal handwriting rules every 48px; layout spacing snaps to 12px units.
+*/
 @theme {
-  --color-paper: #f4f0e8;
-  --color-paper-2: #ebe5d9;
-  --color-ink: #15140f;
-  --color-ink-2: #2a2822;
-  --color-muted: #6c675c;
-  --color-line: #d9d1c2;
-  --color-accent: #2c47c7;
-  --color-accent-soft: #dfe4fb;
-  --color-night: #111014;
-  --color-night-2: #1c1b21;
+  --color-slate: #1d2824;
+  --color-slate-2: #24312c;
+  --color-slate-3: #2d3c36;
+  --color-chalk: #ecebe2;
+  --color-chalk-dim: #b9beb5;
+  --color-chalk-faint: #88948d;
+  --color-answer: #f3d66b;
+  --color-correct: #f4a9a0;
+  --color-wood: #6f4527;
+  --color-wood-light: #93603a;
+  --color-wood-dark: #4a2d18;
+  --color-screen: #f1efe8;
+  --color-screen-ink: #1d2824;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-serif-display), ui-serif, Georgia, serif;
-  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+  --font-hand: var(--font-shantell), "Comic Neue", ui-rounded, sans-serif;
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+
+  --spacing-u: 12px;
+}
+
+:root {
+  color-scheme: dark;
+  --frame: 10px;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 84px;
+  background: var(--color-wood-dark);
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  color: var(--color-chalk);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
+  font-size: 1.125rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* the board: smudged slate, faint ruled grid, fine dust */
+  background-color: var(--color-slate);
+  background-image:
+    radial-gradient(60rem 28rem at 12% 8%, rgb(236 235 226 / 0.045), transparent 70%),
+    radial-gradient(44rem 30rem at 88% 34%, rgb(236 235 226 / 0.035), transparent 70%),
+    radial-gradient(50rem 26rem at 30% 72%, rgb(236 235 226 / 0.03), transparent 70%),
+    /* handwriting guide rules, as painted on a classroom board */
+    repeating-linear-gradient(transparent 0 47px, rgb(236 235 226 / 0.035) 47px 48px);
+  background-attachment: fixed, fixed, fixed, scroll;
 }
 
-::selection {
-  background: var(--color-accent);
-  color: white;
-}
-
-/* Subtle paper grain over the whole page */
+/* chalk dust grain */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 60;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 1;
+  opacity: 0.09;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-@utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+/* the wooden frame down both sides of the board */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  border-inline: var(--frame) solid var(--color-wood);
+  box-shadow:
+    inset 1px 0 0 var(--color-wood-light),
+    inset -1px 0 0 var(--color-wood-light),
+    inset 6px 0 12px -6px rgb(0 0 0 / 0.55),
+    inset -6px 0 12px -6px rgb(0 0 0 / 0.55);
 }
 
-@utility container-x {
+::selection {
+  background: var(--color-answer);
+  color: var(--color-slate);
+}
+
+:focus-visible {
+  outline: 2px dashed var(--color-answer);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+html {
+  scrollbar-color: var(--color-slate-3) var(--color-wood-dark);
+}
+
+@utility board {
   width: 100%;
-  max-width: 76rem;
+  max-width: 1176px;
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: 24px;
   @media (width >= 48rem) {
-    padding-inline: 2.5rem;
+    padding-inline: 48px;
   }
 }
 
-/* Reveal-on-scroll */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+/* Chalk lettering: the hand face, roughened by the #chalk filter */
+@utility chalk {
+  font-family: var(--font-hand);
+  font-variation-settings: "INFM" 40, "BNCE" 10;
+  filter: url(#chalk);
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.4em);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+@utility measure {
+  max-width: 66ch;
 }
-.rise {
-  animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+/* Drawn annotations: paths draw in once, when their block enters view */
+.draw path,
+.draw ellipse,
+.draw line,
+.draw polyline {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.draw.is-drawn path,
+.draw.is-drawn ellipse,
+.draw.is-drawn line,
+.draw.is-drawn polyline {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 150ms);
+}
+
+/* half-erased earlier drafts */
+.erased {
+  font-family: var(--font-hand);
+  color: var(--color-chalk);
+  opacity: 0.16;
+  filter: blur(1.4px) url(#chalk);
+  mask-image: linear-gradient(100deg, #000 0%, rgb(0 0 0 / 0.55) 38%, transparent 62%, rgb(0 0 0 / 0.4) 82%, transparent 100%);
+  user-select: none;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal,
-  .rise {
-    opacity: 1;
-    transform: none;
-    animation: none;
+  .draw path,
+  .draw ellipse,
+  .draw line,
+  .draw polyline {
+    stroke-dashoffset: 0;
     transition: none;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  body::before,
+  body::after {
+    display: none;
   }
 }
