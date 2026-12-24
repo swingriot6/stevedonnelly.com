@@ -34,7 +34,7 @@ Visitors read on laptops between other tasks and on phones from LinkedIn. They c
 - Copy doc: https://claude.ai/artifact/XRYkhp635tfefKBu5jayJB (all sections).
 - IPS case study v2: https://claude.ai/artifact/XpmGPv59tRvFCYyx8ba953 (358/358 prints, median order-to-print 31s to 9s, 5 live events, stack, decisions).
 - TCM figures cleared for publishing: nearly 100 districts in year one at 75% utilization; onboarding from weeks to as little as one day; 67 onboarding cases in a quarter.
-- Headshot: public/images/stephen.jpg (819x1024, dark studio backdrop, 2015).
+- Headshot: public/images/stephen-donnelly.jpg (832x832, black and white on white, shown on the Band color). Temporary until Stephen has a more casual one.
 - No testimonials, no client logos. Do not invent metrics, quotes or employer endorsements.
 
 ## Product Principles
