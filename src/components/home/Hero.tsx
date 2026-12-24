@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { hero, site } from "@/content/site";
 import { Button } from "../ui/Button";
+import { EmailActions } from "../ui/EmailActions";
 
 export function Hero() {
   return (
@@ -15,14 +16,11 @@ export function Hero() {
             ))}
           </h1>
           <p className="measure mt-8 text-lg leading-relaxed text-ink-2 md:text-xl md:leading-relaxed">{hero.subhead}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Button id="hero-email" href={`mailto:${site.email}`}>
-              Email me
-            </Button>
+          <EmailActions id="hero-email" email={site.email}>
             <Button href="#video" variant="secondary">
               Watch my story
             </Button>
-          </div>
+          </EmailActions>
         </div>
         <div className="md:col-span-5 lg:col-span-4">
           <figure className="max-w-[15rem] overflow-hidden rounded-2xl bg-band md:mx-auto md:max-w-none">
