@@ -7,6 +7,7 @@ type Props = {
   variant?: "primary" | "secondary";
   external?: boolean;
   id?: string;
+  onClick?: () => void;
 };
 
 const base =
@@ -16,17 +17,17 @@ const styles = {
   secondary: "border border-line-strong bg-white text-ink hover:border-ink",
 };
 
-export function Button({ href, children, variant = "primary", external, id }: Props) {
+export function Button({ href, children, variant = "primary", external, id, onClick }: Props) {
   const cls = `${base} ${styles[variant]}`;
   if (external || href.startsWith("mailto:") || href.startsWith("http")) {
     return (
-      <a id={id} href={href} className={cls} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
+      <a id={id} href={href} onClick={onClick} className={cls} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
         {children}
       </a>
     );
   }
   return (
-    <Link id={id} href={href} className={cls}>
+    <Link id={id} href={href} onClick={onClick} className={cls}>
       {children}
     </Link>
   );

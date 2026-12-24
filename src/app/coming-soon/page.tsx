@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { comingSoon, hero, site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
+import { EmailActions } from "@/components/ui/EmailActions";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -25,12 +26,11 @@ export default function ComingSoon() {
           <p className="mt-4 max-w-[52ch] text-lg leading-relaxed font-medium text-ink md:text-xl md:leading-relaxed">
             {comingSoon.status}
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Button href={`mailto:${site.email}`}>Email me</Button>
+          <EmailActions email={site.email}>
             <Button href={site.linkedin} variant="secondary">
               LinkedIn
             </Button>
-          </div>
+          </EmailActions>
         </div>
         <div className="row-start-1 md:col-span-5 md:row-start-auto lg:col-span-4">
           <div className="w-36 overflow-hidden rounded-2xl bg-band md:w-full">
