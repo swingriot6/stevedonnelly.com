@@ -26,6 +26,14 @@ export const hero = {
   ],
 };
 
+// Shown at stevedonnelly.com while the full site is still being built.
+// See comingSoonOnDomain in next.config.ts for the switch.
+export const comingSoon = {
+  intro:
+    "I’m Stephen Donnelly. I spent 15 years teaching in K-5 classrooms, and today I own K-12 digital learning platforms end to end.",
+  status: "My full portfolio is coming soon, with product case studies, tools I’ve built and photography.",
+};
+
 export const video = {
   label: "Meet Stephen",
   heading: "Two minutes on how a classroom teacher became a product manager",
