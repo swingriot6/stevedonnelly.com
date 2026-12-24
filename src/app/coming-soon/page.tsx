@@ -33,15 +33,17 @@ export default function ComingSoon() {
           </div>
         </div>
         <div className="row-start-1 md:col-span-5 md:row-start-auto lg:col-span-4">
-          <Image
-            src="/images/stephen.jpg"
-            alt="Stephen Donnelly, smiling, in a grey suit"
-            width={819}
-            height={1024}
-            preload
-            sizes="(min-width: 1024px) 360px, (min-width: 768px) 40vw, 144px"
-            className="aspect-[4/5] w-36 rounded-2xl object-cover md:w-full"
-          />
+          <div className="w-36 overflow-hidden rounded-2xl bg-band md:w-full">
+            <Image
+              src="/images/stephen-donnelly.jpg"
+              alt="Black and white portrait of Stephen Donnelly, laughing and looking down, in a dark jacket"
+              width={832}
+              height={832}
+              preload
+              sizes="(min-width: 1024px) 360px, (min-width: 768px) 40vw, 144px"
+              className="aspect-[4/5] w-full object-cover mix-blend-multiply"
+            />
+          </div>
         </div>
       </div>
     </main>

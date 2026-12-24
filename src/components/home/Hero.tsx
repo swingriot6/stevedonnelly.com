@@ -25,15 +25,15 @@ export function Hero() {
           </div>
         </div>
         <div className="md:col-span-5 lg:col-span-4">
-          <figure className="max-w-[15rem] md:mx-auto md:max-w-none">
+          <figure className="max-w-[15rem] overflow-hidden rounded-2xl bg-band md:mx-auto md:max-w-none">
             <Image
-              src="/images/stephen.jpg"
-              alt="Stephen Donnelly, smiling, in a grey suit"
-              width={819}
-              height={1024}
+              src="/images/stephen-donnelly.jpg"
+              alt="Black and white portrait of Stephen Donnelly, laughing and looking down, in a dark jacket"
+              width={832}
+              height={832}
               preload
               sizes="(min-width: 1024px) 360px, (min-width: 768px) 40vw, 88vw"
-              className="aspect-[4/5] w-full rounded-2xl object-cover"
+              className="aspect-[4/5] w-full object-cover mix-blend-multiply"
             />
           </figure>
         </div>
